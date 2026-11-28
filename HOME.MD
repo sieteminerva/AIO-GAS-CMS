@@ -15,11 +15,12 @@ Turn Google Sheets into a high-performance headless CMS and REST API — zero ho
 
 ### 🏗️ Architecture & Build
 
-| Page                               | Description                                              |
-| ---------------------------------- | -------------------------------------------------------- |
-| [Server Architecture](./SERVER.MD) | Server-side IoC container, services, accessors, builders |
-| [Client Architecture](./CLIENT.MD) | Client-side MVC controllers, ViewFactory, builders       |
-| [Build System](./BUILD.MD)         | Vite + apps-script.build.plugin.js pipeline              |
+| Page                               | Description                                                |
+| ---------------------------------- | ---------------------------------------------------------- |
+| [Architecture](./ARCHITECTURE.MD)  | One page: client → server → sheet, and the shared contract |
+| [Server Architecture](./SERVER.MD) | Server-side IoC container, services, accessors, builders   |
+| [Client Architecture](./CLIENT.MD) | Client-side controllers, `AioViewFactory`, `@aio-ui`       |
+| [Build System](./BUILD.MD)         | Vite + apps-script.build.plugin.js pipeline                |
 
 ### 📡 API & Integration
 
@@ -33,7 +34,7 @@ Turn Google Sheets into a high-performance headless CMS and REST API — zero ho
 | Page                                            | Description                                                 |
 | ----------------------------------------------- | ----------------------------------------------------------- |
 | [Settings Reference](./SETTINGS_REFERENCE.MD)   | Every setting explained: debug mode, API key, upload limits |
-| [Input Configuration](./INPUT_CONFIGURATION.MD) | JSON schema for customizing form inputs (Semantic UI)       |
+| [Input Configuration](./INPUT_CONFIGURATION.MD) | Sheet-note JSON schema: `content` + `config` per field type |
 
 ### 🌐 Features
 
@@ -53,4 +54,4 @@ Turn Google Sheets into a high-performance headless CMS and REST API — zero ho
 
 ### For Developers
 
-See the architecture pages for internal reference: [Server Architecture](./SERVER.MD) (diagrams, services, DI pattern) and [Client Architecture](./CLIENT.MD) (controllers, ViewFactory, builders).
+See the architecture pages for internal reference: [Architecture](./ARCHITECTURE.MD) (one-page flow), [Server Architecture](./SERVER.MD) (diagrams, services, DI pattern) and [Client Architecture](./CLIENT.MD) (controllers, `AioViewFactory`, `@aio-ui`).

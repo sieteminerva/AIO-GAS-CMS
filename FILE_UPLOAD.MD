@@ -54,30 +54,33 @@ DEFAULT_SETTINGS: {
 
 ---
 
-## Client-Side: FileUploader Widget
+## Client-Side: File Field
 
-The `file-uploader.js` builder provides a drag-and-drop file picker styled with Semantic UI.
+The file picker is the `@aio-ui/input` file type — `AioViewFactory` hands the header node to
+`InputAttributeBuilder.create()`, which renders the uploader. No app-local builder and no
+jQuery plugin involved.
 
 ### Usage in Forms
 
-When a header has `type: "file"`, the `ViewFactory` renders the `FileUploader` widget:
+When a header has `type: "file"`, the form renders the uploader for it:
 
 ```json
 {
-  "type": "file",
   "title": "Attachment",
+  "type": "file",
   "multiple": true,
-  "config": {
-    "style": "action"
-  }
+  "accept": "image/*,application/pdf",
+  "view": "list",
+  "maxUpload": 5,
+  "maxFileSize": 5242880
 }
 ```
 
 The widget:
 
 - Reads files as **base64** (required for `google.script.run` transport)
-- Validates file count against `maxUpload`
-- Shows preview thumbnails and remove buttons
+- Validates file count against `maxUpload` and size against `maxFileSize` (bytes)
+- Shows preview thumbnails and remove buttons (`view: "thumbnails"`)
 - Passes `{ name, mimeType, base64Data }` in the form submission
 
 ---
