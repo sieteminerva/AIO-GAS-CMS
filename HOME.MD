@@ -15,17 +15,18 @@ Turn Google Sheets into a high-performance headless CMS and REST API — zero ho
 
 ### 🏗️ Architecture & Build
 
-| Page                               | Description                                                |
-| ---------------------------------- | ---------------------------------------------------------- |
-| [Architecture](./ARCHITECTURE.MD)  | One page: client → server → sheet, and the shared contract |
-| [Server Architecture](./SERVER.MD) | Server-side IoC container, services, accessors, builders   |
-| [Client Architecture](./CLIENT.MD) | Client-side controllers, `AioViewFactory`, `@aio-ui`       |
-| [Build System](./BUILD.MD)         | Vite + apps-script.build.plugin.js pipeline                |
+| Page                               | Description                                                    |
+| ---------------------------------- | -------------------------------------------------------------- |
+| [Architecture](./ARCHITECTURE.MD)  | Six parts: schema → server → client → bridge → contract → ship |
+| [Server Architecture](./SERVER.MD) | Server-side IoC container, services, accessors, builders       |
+| [Client Architecture](./CLIENT.MD) | Client-side controllers, `AioViewFactory`, `@aio-ui`           |
+| [Build System](./BUILD.MD)         | Vite + apps-script.build.plugin.js pipeline                    |
 
 ### 📡 API & Integration
 
 | Page                                | Description                                                        |
 | ----------------------------------- | ------------------------------------------------------------------ |
+| [Consumer API](./API.MD)            | `CORE` methods, menu triggers and RPC proxies for the consumer app |
 | [REST API Reference](./REST_API.MD) | Full API docs: GET/POST, query params, request bodies, error codes |
 | [API Cheat Sheet](./CHEATSHEET.MD)  | Quick reference: curl examples, response formats                   |
 
@@ -54,4 +55,4 @@ Turn Google Sheets into a high-performance headless CMS and REST API — zero ho
 
 ### For Developers
 
-See the architecture pages for internal reference: [Architecture](./ARCHITECTURE.MD) (one-page flow), [Server Architecture](./SERVER.MD) (diagrams, services, DI pattern) and [Client Architecture](./CLIENT.MD) (controllers, `AioViewFactory`, `@aio-ui`).
+See the architecture pages for internal reference: [How It Works](./ARCHITECTURE.MD) (six-part flow), [Server Architecture](./SERVER.MD) (diagrams, services, DI pattern) and [Client Architecture](./CLIENT.MD) (controllers, `AioViewFactory`, `@aio-ui`).

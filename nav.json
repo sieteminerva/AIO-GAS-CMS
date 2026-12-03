@@ -1,0 +1,110 @@
+{
+  "default": "home",
+  "groups": [
+    {
+      "title": "Getting Started",
+      "items": [
+        {
+          "label": "Overview",
+          "route": "home",
+          "file": "HOME.MD"
+        },
+        {
+          "label": "Getting Started",
+          "route": "getting-started",
+          "file": "GETTING_STARTED.MD"
+        },
+        {
+          "label": "Deployment",
+          "route": "deployment",
+          "file": "DEPLOYMENT.MD"
+        }
+      ]
+    },
+    {
+      "title": "Core Concepts",
+      "items": [
+        {
+          "label": "How It Works",
+          "route": "architecture",
+          "file": "ARCHITECTURE.MD"
+        },
+        {
+          "label": "Input Configuration",
+          "route": "input-configuration",
+          "file": "INPUT_CONFIGURATION.MD"
+        },
+        {
+          "label": "Settings Reference",
+          "route": "settings-reference",
+          "file": "SETTINGS_REFERENCE.MD"
+        }
+      ]
+    },
+    {
+      "title": "API & Integration",
+      "items": [
+        {
+          "label": "Consumer API",
+          "route": "api",
+          "file": "API.MD"
+        },
+        {
+          "label": "REST API Reference",
+          "route": "rest-api",
+          "file": "REST_API.MD"
+        },
+        {
+          "label": "Cheat Sheet",
+          "route": "cheatsheet",
+          "file": "CHEATSHEET.MD"
+        },
+        {
+          "label": "File Upload",
+          "route": "file-upload",
+          "file": "FILE_UPLOAD.MD"
+        },
+        {
+          "label": "Translation",
+          "route": "translation",
+          "file": "TRANSLATION.MD"
+        }
+      ]
+    },
+    {
+      "title": "Architecture",
+      "items": [
+        {
+          "label": "Server",
+          "route": "server",
+          "file": "SERVER.MD"
+        },
+        {
+          "label": "Client",
+          "route": "client",
+          "file": "CLIENT.MD"
+        },
+        {
+          "label": "Build System",
+          "route": "build",
+          "file": "BUILD.MD"
+        },
+        {
+          "label": "Dashboard Builder",
+          "route": "dashboard",
+          "file": "DASHBOARD.MD"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "items": [
+        {
+          "label": "Troubleshooting",
+          "route": "troubleshooting",
+          "file": "TROUBLESHOOTING.MD"
+        }
+      ]
+    }
+  ]
+}

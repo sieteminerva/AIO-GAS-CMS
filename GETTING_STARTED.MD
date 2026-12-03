@@ -67,7 +67,7 @@ Open the Settings sidebar and copy your Deployment URL + API Key, then:
 curl "https://script.google.com/macros/s/{deploymentId}/exec?sheet=Posts&apiKey={your-api-key}"
 ```
 
-Or continue to [REST API Reference](./REST-API.MD) for the full API documentation.
+Or continue to [REST API Reference](./REST_API.MD) for the full API documentation.
 
 ---
 
