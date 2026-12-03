@@ -150,7 +150,10 @@
       var source = await response.text();
       if (mine !== ticket) return;
 
-      var article = new UI.MarkdownBuilder({ themeId: "default" }).prepare({ source: source });
+      var article = new UI.MarkdownBuilder({ themeId: "default" }).create({
+        content: { source: source },
+        config: { copy: true },
+      });
       bindLinks(article);
       mainEl.replaceChildren(article);
 
