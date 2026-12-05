@@ -39,11 +39,10 @@ CRM.CORE.initialize(SPREADSHEET_ID, OAUTH_TOKEN, PROPS);
 | `onOpen(e)`                         | Build the spreadsheet menu                                            | `void`                                         |
 | `updateProperty(key, value, inval)` | Persist a setting; the headers key also rewrites column notes         | `boolean`                                      |
 | `getStoredProperties(key)`          | Read a stored setting                                                 | `object` (or empty)                            |
-| `submitFormRecord(sheet, formData)` | Insert or update one row; file arrays are uploaded to Drive first     | `boolean`                                      |
+| `submitFormRecord(sheet, formData)` | Insert or update one record; layout-aware (`table` or `kv`); files upload first | `boolean`                    |
 | `createTable(schema)`               | Idempotently create a table from a schema and record it in `_schema`  | `{ created, sheetName, layout, tableName, … }` |
 | `seedSystemTables()`                | Ensure every table in `SYSTEM_SHEETS` exists (e.g. `vars`, `profile`) | `Array<{ sheetName, created, rows }>`          |
-| `loadProfile()`                     | Read row 2 of `profile` as an object keyed by camelCase headers       | `Object`                                       |
-| `saveProfile(value)`                | Write row 2 of `profile`, keeping identity columns intact             | `boolean`                                      |
+| `getRecord(sheetName)`              | Read one record, layout-aware (`table` → row 2, `kv` → label pairs)   | `Object`                                       |
 
 ### `createTable` schema
 
@@ -114,11 +113,8 @@ function updateProperty(k, v, i) {
 function submitFormRecord(s, f) {
   return CRM.CORE.submitFormRecord(s, f);
 }
-function loadProfile() {
-  return CRM.CORE.loadProfile();
-}
-function saveProfile(v) {
-  return CRM.CORE.saveProfile(v);
+function getRecord(sheetName) {
+  return CRM.CORE.getRecord(sheetName);
 }
 ```
 
