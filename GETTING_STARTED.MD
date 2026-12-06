@@ -8,7 +8,7 @@ Have your CMS running in less than 3 minutes.
 
 Create your own copy of the CMS spreadsheet. This places the spreadsheet and all Apps Script files into your Google Drive:
 
-> 👉 [**Click here to copy the template**](https://docs.google.com/spreadsheets/d/FILE_ID/copy)
+> 👉 [**Click here to copy the template**](https://docs.google.com/spreadsheets/d/11S9ofe9OQdvOGvhoIoRb1Xl2toQ33WqfBckTFXkubHE/copy)
 
 This creates:
 
