@@ -6,12 +6,10 @@ The CMS includes a built-in **auto-translation engine** powered by Google Transl
 
 ## How It Works
 
-```
-┌────────────────────┐       auto-translate        ┌────────────────────────┐
-│  Products          │ ──────────────────────────► │ Products [id]          │
-│  (source sheet)    │    clones + translates      │ (Indonesian, read-only)│
-│  UUID | Name | ... │                             │ UUID | Nama | ...      │
-└────────────────────┘                             └────────────────────────┘
+```flowchart
+flowchart LR
+Source[Products: UUID, Name, other columns] -->|auto-translate on insert/update| Target[Products lang: read-only clone]
+Target -->|IS_TRANSLATION_FOR metadata| Source
 ```
 
 1. When you enable auto-translate, the system creates a **translation sheet** named `{SourceSheet} [{lang}]` (e.g., `Products [en]`)

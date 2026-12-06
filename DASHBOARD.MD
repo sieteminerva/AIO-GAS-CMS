@@ -6,22 +6,14 @@ The Dashboard Builder provides a framework for defining, storing, and rendering 
 
 ## Architecture
 
-```
-DashboardBuilderService
-    │
-    ├── getDefinitions() → { dashboards: [...], source: "dashboard-builder-registry" }
-    │
-    ├── refreshNativeDashboard() → (placeholder for native Sheets dashboard refresh)
-    │
-    └── registry: DashboardBuilderRegistry
-          ├── getDashboards() → dashboards[]
-          ├── setDashboards(dashboards)
-          ├── getLayout(name) → layout object
-          └── setLayout(name, layout)
-                │
-                ▼
-          PropertiesAccessor (Script Properties)
-          Key: APP_DASHBOARD.KEY
+```flowchart
+flowchart TD
+Service[DashboardBuilderService]
+Service -->|getDefinitions| Store[(DashboardBuilderRegistry)]
+Service -->|getLayout| Store
+Service -->|setDashboards / setLayout| Store
+Service -->|refreshNativeDashboard| Native[Google Sheets dashboard]
+Store -->|APP_DASHBOARD.KEY| Props[PropertiesAccessor: Script Properties]
 ```
 
 ---

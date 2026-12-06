@@ -8,35 +8,29 @@ The `src-client/` directory is a **standard ES module project** built with Vite 
 
 ### Directory Structure
 
-```txt
-┌───────────────────────────────────────────────────────────────────────────────────────────────────────┐
-|   src-client/                                                                                         |
-|   ├── main.js                           ← Entry point (demo/mockup mode)                              |
-|   ├── client.types.js                   ← JSDoc contracts for every controller and schema             |
-|   ├── mockup-data.js                    ← Static mock data for local demo/testing                     |
-|   ├── style.css                         ← Global styles (theme bridge for @aio-ui)                   |
-|   │                                                                                                   |
-|   ├── page-forms.js                     ← Page factory: builds FormsPageController                    |
-|   ├── page-editor.js                    ← Page factory: builds EditorPageController                   |
-|   ├── page-settings.js                  ← Page factory: builds SettingsPageController                 |
-|   ├── page-profile.js                   ← Page factory: builds ProfilePageController                  |
-|   │                                                                                                   |
-|   ├── pages/                            ← Page controllers (MVC-ish pattern)                          |
-|   │   ├── FormsPageController.js        ← Data entry form UI                                          |
-|   │   ├── EditorPageController.js       ← Header attribute editor                                     |
-|   │   ├── SettingsPageController.js     ← App settings (language, API, deployment)                    |
-|   │   ├── ProfilePageController.js      ← Website profile (modal)                                     |
-|   │   └── shared/                                                                                     |
-|   │       ├── BasePageController.js     ← Base class: wiring deps, config, runtime bridges            |
-|   │       ├── AioViewFactory.js         ← The only DOM factory — wraps @aio-ui builders               |
-|   │       ├── ClientConfig.js           ← Layout/label config for every page and settings tab         |
-|   │       ├── ClientUtils.js            ← compileHeader/compileHeaders, mergeObj, camelCase, toBytes  |
-|   │       ├── runtime-adapter.js        ← Wraps google.script.run globals as Promises                 |
-|   │       └── aio-fixes.css             ← Theme bridge: repaints @aio-ui from style.css tokens        |
-|   │                                                                                                   |
-|   └── builders/                         ← App-specific helpers only (UI itself comes from @aio-ui)    |
-|       └── helper.js                     ← Utility functions (mergeInputConfig, numberToText, etc.)    |
-└───────────────────────────────────────────────────────────────────────────────────────────────────────┘
+```file-structure
+src-client/
+  main.js # Entry point (dev/mockup mode)
+  client.types.js # JSDoc contracts for every controller and schema
+  mockup-data.js # Static mock data for local demo and testing
+  style.css # Global styles (theme bridge for @aio-ui)
+  page-forms.js # Page factory: builds FormsPageController
+  page-editor.js # Page factory: builds EditorPageController
+  page-settings.js # Page factory: builds SettingsPageController
+  page-profile.js # Page factory: builds ProfilePageController
+  pages/ # Page controllers (MVC-ish pattern)
+    FormsPageController.js # Data entry form UI
+    EditorPageController.js # Header attribute editor
+    SettingsPageController.js # App settings (language, API, deployment)
+    ProfilePageController.js # Website profile (modal)
+    shared/
+      BasePageController.js # Base class: wires deps, config, runtime bridges
+      AioViewFactory.js # The only DOM factory, wraps @aio-ui builders
+      ClientConfig.js # Layout and label config for every page and settings tab
+      ClientUtils.js # compileHeader/compileHeaders, mergeObj, camelCase, toBytes
+      runtime-adapter.js # Wraps google.script.run globals as Promises
+  builders/ # App-specific helpers only, UI itself comes from @aio-ui
+    helper.js # Utility functions (mergeInputConfig, numberToText, etc.)
 ```
 
 UI components are **not** local anymore: inputs, forms, modals, tabs, accordions, headers,
@@ -48,31 +42,23 @@ for the local dev server). `AioViewFactory` instantiates them with
 
 ### Client Architecture Flow
 
-```
-HtmlService serves a .html template
-         │
-         ▼
-  template/index.html (shell)
-         │
-         ▼
-  <?!= scripts ?> / <?!= styles ?> — inlined by include.js:
-  • @aio-ui CDN tags (version pinned in build.config.json)
-  • client/style.css.html, client/aio-fixes.css.html
-  • client/page-forms.js.html (or page-editor / page-settings / page-profile)
-  • client/Controllers/*.js.html
-         │
-         ▼
-  page-*.js factory (e.g. buildSheetsFormsPage)
-    └─► new FormsPageController(deps, config)
-         ├─► BasePageController constructor
-         │     └─► runtime adapter → wraps globalThis methods as Promises
-         │     └─► new AioViewFactory(config)
-         │
-         ├─► loadData() → google.script.run (or mock data in dev)
-         ├─► AioViewFactory builds DOM from the `{ content, config }` header nodes
-         │     └─► InputAttributeBuilder.create() / FormBuilder / TabBuilder / ModalBuilder
-         ├─► bindEvents() → submit listener + @aio-ui module callbacks (no jQuery plugins)
-         └─► handleSubmit() → google.script.run.insertTable() → server
+```flowchart
+flowchart TD
+Template[HtmlService serves a .html template] --> Shell[template/index.html shell]
+Shell --> Include[include.js inlines <?!= scripts ?> and <?!= styles ?>]
+Include --> CDN[@aio-ui CDN tags, version pinned in build.config.json]
+Include --> Style[client/style.css.html]
+Include --> PageBundle[client/page-forms.js.html or page-editor / page-settings / page-profile]
+Include --> Controllers[client/Controllers/*.js.html]
+PageBundle --> Factory[page-*.js factory, e.g. buildSheetsFormsPage]
+Factory --> Controller[new FormsPageController deps, config]
+Controller --> Base[BasePageController: runtime adapter + AioViewFactory]
+Base --> Load[loadData: google.script.run or mock data in dev]
+Base --> Build[AioViewFactory builds DOM from the content/config header nodes]
+Build --> Builders[InputAttributeBuilder / FormBuilder / TabBuilder / ModalBuilder]
+Base --> Events[bindEvents: submit listener + @aio-ui module callbacks]
+Events --> Submit[handleSubmit: google.script.run.insertTable]
+Submit --> Server[server runtime]
 ```
 
 ---
@@ -90,21 +76,21 @@ HtmlService serves a .html template
 
 ### Client ↔ Server Bridge
 
+```sequence
+sequenceDiagram
+Browser->>CORE: loadData()
+CORE-->>Browser: discoveryService data
+Browser->>CORE: insertTable(payload)
+CORE-->>Browser: saved row
+Browser->>CORE: _getHeadersSchema()
+CORE-->>Browser: header attributes from the document cache
+Browser->>CORE: _updateData(key, value)
+CORE-->>Browser: property updated
+Browser->>CORE: _insertTable(payload)
+CORE-->>Browser: inserted row
+Browser->>CORE: _invalidateCache()
+CORE-->>Browser: cache cleared
 ```
-Browser (client-side)                  Google Apps Script (server-side)
-─────────────────────────              ──────────────────────────────────
-google.script.run                             ║
-  .withSuccessHandler(fn)                     ║
-  .withFailureHandler(fn)                     ║
-  .loadData()                ───────────────► ║  CORE.library().discoveryService
-  .insertTable()             ───────────────► ║  CORE.insertTable()
-  ._getHeadersSchema()       ───────────────► ║  CORE.library().dataService.getHeaderAttributesFromDocumentCache()
-  ._updateData(...)          ───────────────► ║  CORE.updateProperty()
-  ._insertTable(...)         ───────────────► ║  CORE.insertTable()
-  ._invalidateCache(...)     ───────────────► ║  CORE.library().setupService.cacheInvalidate()
 
-ClientConfig.js.html provides:
-  UI_DEFAULT_CONFIG — per-page layout and labels (never values)
-
-runtime-adapter.js / main.js wrap every globalThis._* method into Promise-based deps
-```
+`ClientConfig.js.html` provides `UI_DEFAULT_CONFIG` — per-page layout and labels (never values).
+`runtime-adapter.js` / `main.js` wrap every `globalThis._*` method into Promise-based deps.

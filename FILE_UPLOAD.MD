@@ -6,29 +6,18 @@ The CMS integrates with **Google Drive** for file storage. Files uploaded throug
 
 ## How It Works
 
-```
-Client (browser)                      Server (Google Apps Script)
-────────────────                      ───────────────────────────
-Form submission with file
-    │
-    ├─► FileUploader widget reads file as base64
-    │
-    └─► google.script.run.insertTable()
-          │
-          ▼
-       CORE.insertTable()
-          │
-          ├─► DataService.upsertRow()  ← stores file URL in sheet
-          │
-          └─► UploadService.uploadFiles(files, options)
-                │
-                ├─► Validate size (maxFileSize)
-                ├─► Validate count (maxUpload)
-                ├─► Decode base64 → Blob
-                ├─► DriveApp.getFolderById(driveFolderId)
-                ├─► folder.createFile(blob)
-                ├─► file.setName("{fileId}.{ext}")  ← auto-rename
-                └─► return download URL → saved to sheet cell
+```sequence
+sequenceDiagram
+Browser->>Browser: Form submission with a file, FileUploader reads it as base64
+Browser->>CORE: google.script.run.insertTable
+CORE->>Data: DataService.upsertRow
+CORE->>Upload: UploadService.uploadFiles(files, options)
+Upload->>Upload: validate size (maxFileSize) and count (maxUpload)
+Upload->>Upload: decode base64 to Blob
+Upload->>Drive: DriveApp.getFolderById(driveFolderId)
+Upload->>Drive: folder.createFile(blob)
+Upload->>Drive: file.setName("{fileId}.{ext}")
+Upload-->>Data: download URL, saved to the sheet cell
 ```
 
 ---

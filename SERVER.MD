@@ -206,80 +206,59 @@
 
 ### 🔄 Request Flow Summary
 
-```
-                  ┌─ onOpen() ──────────────────────────────────────────────┐
-                  │                                                         │
-                  ▼                                                         │
-     CORE.library() → ModuleLoader → GUIService.buildMainMenu()             │
-                                     → MenuBuilder.render()                 │
-                                     → Menu appears in Sheets UI            │
-                                                                            │
-     ───────────────────────────────────────────────────────────────────────│
-                                                                            │
-     User clicks   ┌─ MenuTriggers ───────────────────────────────────────┐ │
-     menu item ──► │  → CORE.library().guiService.createSidebar("forms")  │ │
-                   │  → HtmlService serves client/page-forms.js.html      │ │
-                   └──────────────────────────────────────────────────────┘ │
-                                                                            │
-     ───────────────────────────────────────────────────────────────────────│
-                                                                            │
-     User submits  ┌─ google.script.run ──────────────────────────────────┐ │
-     form ───────► │  → CORE.insertTable(sheetName, formData, settings)   │ │
-                   │  → DataService.upsertRow()                           │ │
-                   │  → UploadService.uploadFiles() (if attachments)      │ │
-                   └──────────────────────────────────────────────────────┘ │
-                                                                            │
-     ───────────────────────────────────────────────────────────────────────│
-                                                                            │
-     External API  ┌─ doGet(e) ───────────────────────────────────────────┐ │
-     call ───────► │  → CORE.library().apiService.GET(e)                  │ │
-                   │    → API key validation                              │ │
-                   │    → GvizService.paginate(queryParams)               │ │
-                   │    → JSON response with data + pagination meta       │ │
-                   │                                                      │ │
-                   │  doPost(e) ──────────────────────────────────────────│ │
-                   │  → CORE.library().apiService.POST(e)                 │ │
-                   │    → action="update" → DataService.upsertRow()       │ │
-                   │    → action="delete" → DataService.deleteRow()       │ │
-                   │    → action="create" → DataService + UploadService   │ │
-                   └──────────────────────────────────────────────────────┘ │
-                                                                            │
-     ───────────────────────────────────────────────────────────────────────│
-                                                                            │
-     First-time    ┌─ SetupService.execute() ─────────────────────────────┐ │
-     setup ──────► │  → Store default settings in Properties              │ │
-                   │  → TableBuilderService → create "vars" system sheet  │ │
-                   │  → Set IS_CONFIGURED flag + version keys             │ │
-                   │  → Pre-warm header cache (DataService → Properties)  │ │
-                   └──────────────────────────────────────────────────────┘ │
+```flowchart
+flowchart TD
+Open[onOpen] --> Library[CORE.library]
+Library --> Loader[ModuleLoader]
+Loader --> GUI[GUIService.buildMainMenu]
+GUI --> Menu[MenuBuilder.render]
+Menu --> Rendered[Menu appears in the Sheets UI]
+
+Click[User clicks a menu item] --> Triggers[MenuTriggers]
+Triggers --> Sidebar[CORE.library.guiService.createSidebar forms]
+Sidebar --> Serve[HtmlService serves client/page-forms.js.html]
+
+Submit[User submits a form] --> Run[google.script.run]
+Run --> Insert[CORE.insertTable sheetName, formData, settings]
+Insert --> Upsert[DataService.upsertRow]
+Upsert --> Upload[UploadService.uploadFiles when attachments exist]
+
+Api[External API call] --> Get[doGet: CORE.library.apiService.GET]
+Api --> Post[doPost: CORE.library.apiService.POST]
+Get --> Key[API key validation]
+Key --> Gviz[GvizService.paginate queryParams]
+Gviz --> Json[JSON response with data and pagination meta]
+Post --> Action[action: create, update or delete]
+Action --> Data[DataService.upsertRow or deleteRow]
+Action --> Upload
+
+Setup[First-time setup] --> Execute[SetupService.execute]
+Execute --> Defaults[Store default settings in Properties]
+Execute --> Table[TableBuilderService creates the vars system sheet]
+Execute --> Flags[Set IS_CONFIGURED and version keys]
+Execute --> Warm[Pre-warm the header cache]
 ```
 
 ### 🔗 Dependency Injection Pattern
 
-```
-CORE (global)
- │
- ├─► CORE.initialize(spreadsheetId, OauthToken, consumerProperties)
- │     │
- │     ├─► new AppLoader(spreadsheetId, OauthToken, consumerProperties)
- │     │     ├─► new PropertiesAccessor(consumerProperties)
- │     │     └─► _resolveSettings() → reads manifest + properties
- │     │
- │     └─► new ModuleLoader(appCore)
- │           ├─► new TelemetryService(this)    ← instantiated FIRST (always)
- │           ├─► new GUIService(this)          ← instantiated eagerly
- │           │
- │           └─► Lazy getters (on first access):
- │                 .translationService   → new TranslationService(this)
- │                 .dataService          → new DataService(this)
- │                 .discoveryService     → new DiscoveryService(this)
- │                 .dashboardBuilder...  → new DashboardBuilderService(this)
- │                 .uploadService        → new UploadService(this)
- │                 .setupService         → new SetupService(this)
- │                 .apiService           → new APIService(this)
- │                 .gviz(sheetName)      → new GvizService(this, token, opts)
- │
- └─► MenuTriggers → CORE.library() → returns cached ModuleLoader instance
+```flowchart
+flowchart TD
+CORE[CORE global] --> Init[CORE.initialize spreadsheetId, OauthToken, consumerProperties]
+Init --> App[new AppLoader spreadsheetId, OauthToken, consumerProperties]
+App --> Props[new PropertiesAccessor consumerProperties]
+App --> Resolve[_resolveSettings: manifest + properties]
+Init --> Loader[new ModuleLoader appCore]
+Loader --> Telemetry[new TelemetryService: instantiated first, always]
+Loader --> Gui[new GUIService: instantiated eagerly]
+Loader --> Lazy[Lazy getters on first access]
+Lazy --> Data[dataService]
+Lazy --> Discovery[discoveryService]
+Lazy --> Dash[dashboardBuilderService]
+Lazy --> Up[uploadService]
+Lazy --> Setup[setupService]
+Lazy --> Api[apiService]
+Lazy --> Gviz[gviz sheetName: per-sheet GvizService]
+Menu[MenuTriggers] --> Cached[CORE.library: cached ModuleLoader instance]
 ```
 
 ---
@@ -346,58 +325,15 @@ CORE (global)
 
 ---
 
-### 🔄 Request Flow Summary
-
-```
-                ┌──────────────────────────────────────────────────────────────┐
-                |          User opens sheet → onOpen() → CORE.library()        |
-                |  → ModuleLoader → GUIService → MenuBuilder → Menu rendered   |
-                └─────────────────────────────┬────────────────────────────────┘
-                ┌─────────────────────────────▼────────────────────────────────┐
-                |      User clicks menu → MenuTriggers → CORE.library()        |
-                |            → GUIService.createSidebar("forms")               |
-                |      → HtmlService serves client/page-forms.js.html          |
-                └─────────────────────────────┬────────────────────────────────┘
-                ┌─────────────────────────────▼────────────────────────────────┐
-                |     User submits form → google.script.run.insertTable()      |
-                |      → CORE.insertTable() → DataService.upsertRow()          |
-                └─────────────────────────────┬────────────────────────────────┘
-                ┌─────────────────────────────▼────────────────────────────────┐
-                | External API call → doGet/doPost → CORE.library().apiService |
-                |    → GvizService (read) / DataService+UploadService (write)  |
-                └─────────────────────────────┬────────────────────────────────┘
-                     ┌────────────────────────▼───────────────────────────┐
-                     |      First time setup → SetupService.execute()     |
-                     |     → TableBuilderService → creates "vars" sheet   |
-                     |          → PropertiesAccessor stores config        |
-                     └────────────────────────────────────────────────────┘
-```
-
 ## How headers Stored, Updated and Cached
 
-```txt
-
-EditorPageController
-  │  builds complete updated headersSchema in memory
-  │  calls _callUpdateData(noteChange, fullHeadersSchema)
-  ▼
-_updateData("HEADERS", noteChange, fullHeadersSchema, callback)
-  │  constructs { note: noteChange, headers: fullHeadersSchema }
-  │  sends to server
-  ▼
-CORE.updateProperty("HEADERS", { note, headers })
-  │
-  ├─► dataService.setInputConfigNote(note)     ← updates note in sheet
-  │
-  └─► props.set("HEADERS", headers, false)     ← stores full schema
-        │
-        ├─► headers().set(value)              ← DocumentCache updated
-        └─► this._props["HEADERS"] = value    ← in-memory cache updated
-  │
-  │  (invalidate = false → no _IS_OUTDATED flag)
-  ▼
-_updateData success handler
-  │
-  └─► updateLocalCache("HEADERS", fullHeadersSchema)  ← localStorage updated
-
+```sequence
+sequenceDiagram
+Editor->>CORE: _callUpdateData(noteChange, fullHeadersSchema)
+CORE->>Sheet: dataService.setInputConfigNote note
+CORE->>Props: props.set HEADERS, headers, false
+Props->>Cache: headers().set value, DocumentCache updated
+Props->>Cache: _props HEADERS = value, in-memory cache updated
+CORE-->>Editor: success, invalidate false so no _IS_OUTDATED flag
+Editor->>LocalStorage: updateLocalCache HEADERS, localStorage updated
 ```

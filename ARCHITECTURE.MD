@@ -2,19 +2,20 @@
 
 One spreadsheet, one Apps Script project, two runtimes. This page walks the path a request takes in six parts; the deep dives live in [Server](./SERVER.MD), [Client](./CLIENT.MD) and [Build System](./BUILD.MD).
 
-```
-Google Sheet (data + headers as schema)
-        │  sheet id / notes / props
-        ▼
-Server runtime  src-server/  ── bound Apps Script library ──┐
-  AppLoader → ModuleLoader → Services (Data, Gviz, Upload…)  │
-  MenuTriggers (onOpen) → HtmlService sidebar / modal         │
-        │  template/index.html + include.js                  │
-        ▼                                                     │
-Client runtime  src-client/  (Vite bundle → *.js.html)        │
-  page-*.js → *PageController → AioViewFactory → @aio-ui      │
-        │  google.script.run  (Promise-wrapped runtime bridge)│
-        └─────────────────────────────────────────────────────┘
+```flowchart
+flowchart TD
+Sheet[Google Sheet: data + headers as the schema]
+Sheet -->|sheet id, notes, props| Server[Server runtime: src-server]
+Server -->|bound Apps Script library| App[AppLoader: spreadsheet, properties, cache]
+App -->|lazy accessors| Modules[ModuleLoader: data, gviz, upload, translation, setup, gui]
+Modules --> Services[Services: schema read-write, Gviz query, Drive upload, setup]
+Services --> Menu[MenuTriggers onOpen: sidebar or modal]
+Menu -->|template/index.html + include.js| Client[Client runtime: src-client, Vite bundle]
+Client --> Page[page-*.js factory]
+Page --> Controller[Page controller + BasePageController]
+Controller --> View[AioViewFactory]
+View --> UI[@aio-ui builders]
+Controller -->|google.script.run, Promise-wrapped runtime bridge| Services
 ```
 
 ---
