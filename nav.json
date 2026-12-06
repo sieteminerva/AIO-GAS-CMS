@@ -97,6 +97,16 @@
       ]
     },
     {
+      "title": "Extending",
+      "items": [
+        {
+          "label": "Module Development",
+          "route": "module-development",
+          "file": "MODULE_DEVELOPMENT.MD"
+        }
+      ]
+    },
+    {
       "title": "Support",
       "items": [
         {
