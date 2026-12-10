@@ -100,6 +100,11 @@
       "title": "Extending",
       "items": [
         {
+          "label": "Custom Features",
+          "route": "custom-features",
+          "file": "CUSTOM_FEATURES.MD"
+        },
+        {
           "label": "Module Development",
           "route": "module-development",
           "file": "MODULE_DEVELOPMENT.MD"

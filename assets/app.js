@@ -23,10 +23,14 @@
     return;
   }
 
-  var NAV_URL = "./nav.json";
+  var NAV_URL = "./assets/nav.json";
+  var DOCS_DIR = "./docs/";
   var DEFAULT_ROUTE = "home";
   var DOC_LINK = /^\.?\/?([A-Za-z0-9 _-]+)\.md(?:#(.*))?$/i;
   var EXTERNAL = /^[a-z][a-z0-9+.-]*:/i;
+  // `![alt](./images/x.png)` on its own line. The Markdown builder has no image node, so
+  // the page renders these itself instead of letting the line become a paragraph.
+  var IMAGE_LINE = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)$/;
 
   /** route id → `{ label, route, file }` */
   var pages = new Map();
@@ -116,8 +120,7 @@
     });
   }
 
-  function showError(page, error) {
-    var message = new UI.MessageBuilder({ persist: true, type: "warning", id: "docs-error" });
+  function showError(page, error) {    var message = new UI.MessageBuilder({ persist: true, type: "warning", id: "docs-error" });
     var element = message.prepare({
       header: "Could not load " + page.label,
       message:
@@ -128,6 +131,58 @@
         "). If this page was opened from disk, serve the folder over HTTP instead of file://.",
     });
     mainEl.replaceChildren(element);
+  }
+
+  /**
+   * Renders a page's Markdown, turning standalone image lines into real `<img>` figures.
+   *
+   * The builder has no image node, so the source is split at each `![alt](src)` line: the
+   * Markdown between images is rendered by the builder, the image line becomes a `<figure>`.
+   * Splitting (instead of post-processing the DOM) keeps the document order exact.
+   */
+  function renderSource(source) {
+    var fragment = document.createDocumentFragment();
+    var buffer = [];
+
+    function flush() {
+      var text = buffer.join("\n").trim();
+      buffer = [];
+      if (!text) return;
+      fragment.appendChild(
+        new UI.MarkdownBuilder({ themeId: "default" }).create({
+          content: { source: text },
+          config: { copy: true },
+        }),
+      );
+    }
+
+    String(source)
+      .split(/\r?\n/)
+      .forEach(function (line) {
+        var match = IMAGE_LINE.exec(line.trim());
+        if (!match) {
+          buffer.push(line);
+          return;
+        }
+
+        flush();
+        var figure = document.createElement("figure");
+        figure.className = "doc-image";
+        var image = document.createElement("img");
+        image.src = match[2];
+        image.alt = match[1] || "";
+        image.loading = "lazy";
+        figure.appendChild(image);
+        if (match[1]) {
+          var caption = document.createElement("figcaption");
+          caption.textContent = match[1];
+          figure.appendChild(caption);
+        }
+        fragment.appendChild(figure);
+      });
+
+    flush();
+    return fragment;
   }
 
   async function render(state) {
@@ -145,15 +200,12 @@
     mainEl.setAttribute("aria-busy", "true");
 
     try {
-      var response = await fetch("./" + page.file, { cache: "no-cache" });
+      var response = await fetch(DOCS_DIR + page.file, { cache: "no-cache" });
       if (!response.ok) throw new Error(response.status + " " + response.statusText);
       var source = await response.text();
       if (mine !== ticket) return;
 
-      var article = new UI.MarkdownBuilder({ themeId: "default" }).create({
-        content: { source: source },
-        config: { copy: true },
-      });
+      var article = renderSource(source);
       bindLinks(article);
       mainEl.replaceChildren(article);
 
