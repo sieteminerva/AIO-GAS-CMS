@@ -67,10 +67,10 @@ When a header has `type: "file"`, the form renders the uploader for it:
 
 The widget:
 
-- Reads files as **base64** (required for `google.script.run` transport)
 - Validates file count against `maxUpload` and size against `maxFileSize` (bytes)
 - Shows preview thumbnails and remove buttons (`view: "thumbnails"`)
-- Passes `{ name, mimeType, base64Data }` in the form submission
+- Reports the raw selected `File` objects; converting them for transport is the form's job
+  (see [Client wiring](#client-wiring))
 
 ---
 
@@ -165,14 +165,48 @@ The `createDownloadUrl()` helper generates this format for direct download acces
 
 ---
 
-## Migration status (`@aio-ui`)
+## Client wiring
 
-The `@aio-ui` client renders `type: "file"` fields, but **file transport is not wired in
-the migration task**. `FormBuilder` defaults `files: "ignore"`, so a submitted file input is
-not sent to the server and no bytes are dropped silently — the field is UI-only for now.
+`@aio-ui/form` defaults `config.files` to `"ignore"`: a submitted file input is not sent
+anywhere. The CMS registers the policy **once on the `FormBuilder`** — `AioViewFactory`'s
+`form` getter — and `Base.create()` merges the builder config into every `create()`, so each
+form inherits it without per-form wiring:
 
-To finish it later: add a `config.files` policy on the field, a client-side base64 step, and
-an `UploadService` call reachable from the form-submit bridge; then remove this note.
+```javascript
+// AioViewFactory — get form()
+new FormBuilder({
+  modules: new ModuleLoader("form", [...FORM_ADAPTER_DEFINITIONS, messageFormAdapter]),
+  inputModules: INPUT_MODULE_DEFINITIONS,
+  files: (files) => ClientUtils.filesForDrive(files),
+});
+```
+
+The policy receives the uploader's raw map `{ [inputName]: File[] }` and turns each `File` into
+`{ name, mimeType, size, bytes }` (a byte array), because `google.script.run` cannot serialize a
+`File`. The policy's result is merged into the submit payload by the form adapter, so
+`detail.data` already carries it when the controller submits.
+
+> `FileUploader.getFilesForGoogleDrive` does the same conversion, but it is a `static` on a class
+> `@aio-ui/input` does not export from its public surface — so it is not on the `AioUI` CDN global,
+> and importing `@aio-ui/input/file-uploader` would inline `node_modules` into the GAS build. The
+> small mirror in `ClientUtils` keeps the CDN boundary intact.
+
+```mermaid
+flowchart LR
+  U[FileUploader] -->|File[]| P[config.files policy]
+  P -->|filesForDrive| B["{ name, mimeType, size, bytes }"]
+  B --> S[submitFormRecord]
+  S -->|uploadFiles| D[(Drive)]
+  S -->|URL string| T[(sheet cell)]
+```
+
+On the server, `submitFormRecord` detects a value whose first item has `bytes`, uploads it with
+`UploadService.uploadFiles`, and replaces the field with the joined URL(s) before writing the
+record. `ProfilePageController` keeps the array whole into that call and restores the previous
+URL in its in-memory state afterwards, so a later tab submit never re-uploads the bytes.
+
+`uploadFile` accepts either `bytes` (byte array) or `base64Data` (base64 string); the client
+sends `bytes`, the shorter path for `Utilities.newBlob`.
 
 ---
 
