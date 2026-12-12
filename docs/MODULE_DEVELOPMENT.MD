@@ -150,11 +150,22 @@ npm run build:module        # validate map, generate ClientConfig.js, syntax-che
 npm run gas:push:module     # build:module + clasp push into the module's own project
 ```
 
-Consumers install the module by adding the library with a symbol and calling its `register` once:
+Install the module by adding it as a **dependency of the AIO-GAS-CMS library** (`src-server/appsscript.json`), not of the consumer app, then list its entry in `CORE._EXTENSIONS`:
 
-```js
-// consumer Code.js
-Translation.register(CRM.CORE);
+```json
+// src-server/appsscript.json
+"dependencies": {
+  "libraries": [{ "userSymbol": "Translation", "version": "0", "libraryId": "…", "developmentMode": true }]
+}
 ```
 
-Core `build.config.json`-driven builds (`npm run build:gas:multi`) are unchanged: the module ships on its own project and registers at runtime.
+```js
+// src-server/Code.js
+_EXTENSIONS: {
+  translation: function () {
+    return Translation.register(CORE);
+  },
+},
+```
+
+During `CORE.initialize` the core reads the spreadsheet's `entitlement` metadata (`type` / `modules[]`) and registers only the extensions that document is entitled to. The consumer app depends on `CRM` alone and never names a module.
