@@ -47,7 +47,7 @@ DEFAULT_SETTINGS: {
 
 ## Translation Flow
 
-```
+```flowchart
 1. User inserts/updates row in "Products"
          │
          ▼

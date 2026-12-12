@@ -191,8 +191,7 @@ The policy receives the uploader's raw map `{ [inputName]: File[] }` and turns e
 > and importing `@aio-ui/input/file-uploader` would inline `node_modules` into the GAS build. The
 > small mirror in `ClientUtils` keeps the CDN boundary intact.
 
-```mermaid
-flowchart LR
+```flowchart
   U[FileUploader] -->|File[]| P[config.files policy]
   P -->|filesForDrive| B["{ name, mimeType, size, bytes }"]
   B --> S[submitFormRecord]
