@@ -24,7 +24,8 @@ AIO-GAS-CMS runs on top of Google Apps Script and Google Workspace infrastructur
 ## 4. Intellectual Property
 
 - **Your Content:** You retain full ownership of all data, text, schemas, and files you create or upload using AIO-GAS-CMS.
-- **The Software:** The AIO-GAS-CMS framework, UI components, and documentation remain the intellectual property of the creator (`sieteminerva`).
+- **Documentation and template:** The files in this repository — the Markdown documentation and the site assets — are released under the [MIT License](https://opensource.org/license/mit).
+- **The core library:** The compiled AIO-GAS-CMS Apps Script library, its UI components and the hosted distribution remain the intellectual property of the creator (`sieteminerva`) and are licensed for use, not for redistribution.
 
 ## 5. Disclaimer of Warranties
 

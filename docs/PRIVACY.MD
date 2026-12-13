@@ -51,4 +51,4 @@ We may update this Privacy Policy to reflect product improvements or regulatory 
 
 ## 7. Contact Us
 
-If you have questions about this Privacy Policy or how your data is handled, please contact us via our [Support Page](./SUPPORT.MD) or open an issue on our [GitHub Repository](https://github.com/sieteminerva/AIO-GAS-CMS/issues).
+If you have questions about this Privacy Policy or how your data is handled, see the [Support page](./SUPPORT.MD).
