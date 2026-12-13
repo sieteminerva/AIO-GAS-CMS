@@ -177,7 +177,7 @@ form inherits it without per-form wiring:
 new FormBuilder({
   modules: new ModuleLoader("form", [...FORM_ADAPTER_DEFINITIONS, messageFormAdapter]),
   inputModules: INPUT_MODULE_DEFINITIONS,
-  files: (files) => ClientUtils.filesForDrive(files),
+  files: (files) => FileUploader.toDrivePayload(files),
 });
 ```
 
@@ -186,17 +186,16 @@ The policy receives the uploader's raw map `{ [inputName]: File[] }` and turns e
 `File`. The policy's result is merged into the submit payload by the form adapter, so
 `detail.data` already carries it when the controller submits.
 
-> `FileUploader.getFilesForGoogleDrive` does the same conversion, but it is a `static` on a class
-> `@aio-ui/input` does not export from its public surface — so it is not on the `AioUI` CDN global,
-> and importing `@aio-ui/input/file-uploader` would inline `node_modules` into the GAS build. The
-> small mirror in `ClientUtils` keeps the CDN boundary intact.
+> `FileUploader.toDrivePayload` is `@aio-ui/input`'s own DOM-free converter, exported from the
+> package root — so it is reachable on the `AioUI` CDN global and no local mirror is needed. The
+> former `ClientUtils.filesForDrive` copy was removed once `@aio-ui` v0.3.4 shipped it.
 
 ```flowchart
   U[FileUploader] -->|File[]| P[config.files policy]
-  P -->|filesForDrive| B["{ name, mimeType, size, bytes }"]
+  P -->|toDrivePayload| B[{ name, mimeType, size, bytes }]
   B --> S[submitFormRecord]
-  S -->|uploadFiles| D[(Drive)]
-  S -->|URL string| T[(sheet cell)]
+  S -->|uploadFiles| D[Drive]
+  S -->|URL string| T[Sheet cell]
 ```
 
 On the server, `submitFormRecord` detects a value whose first item has `bytes`, uploads it with

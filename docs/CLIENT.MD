@@ -43,7 +43,6 @@ for the local dev server). `AioViewFactory` instantiates them with
 ### Client Architecture Flow
 
 ```flowchart
-flowchart TD
 Template[HtmlService serves a .html template] --> Shell[template/index.html shell]
 Shell --> Include[include.js inlines <?!= scripts ?> and <?!= styles ?>]
 Include --> CDN[@aio-ui CDN tags, version pinned in build.config.json]

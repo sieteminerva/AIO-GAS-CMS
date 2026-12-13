@@ -8,8 +8,7 @@ The CMS includes a built-in **auto-translation engine** powered by Google Transl
 
 ```flowchart
 flowchart LR
-Source[Products: UUID, Name, other columns] -->|auto-translate on insert/update| Target[Products lang: read-only clone]
-Target -->|IS_TRANSLATION_FOR metadata| Source
+Source[Products: UUID, Name, other columns] -->|auto-translate on insert or update| Target[Products en: read-only clone]
 ```
 
 1. When you enable auto-translate, the system creates a **translation sheet** named `{SourceSheet} [{lang}]` (e.g., `Products [en]`)
@@ -48,20 +47,16 @@ DEFAULT_SETTINGS: {
 ## Translation Flow
 
 ```flowchart
-1. User inserts/updates row in "Products"
-         │
-         ▼
-2. DataService.upsertRow()
-    checks settings.autoTranslate === true
-         │
-         ▼
-3. TranslationService.autoTranslate()
-    ├─► _formatSheetName() → "Products [en]", direction "id-en"
-    ├─► getSheet("Products [en]") → exists?
-    │     ├─► YES → translate this row → write to matching row
-    │     └─► NO  → create sheet, copy headers, translate ALL rows
-    ├─► markTranslationSheet() → IS_TRANSLATION_FOR metadata
-    └─► lockTranslationSheets() → hide + protect
+flowchart TD
+A[User inserts or updates a row in Products] --> B[DataService.upsertRow: settings.autoTranslate is true]
+B --> C[TranslationService.autoTranslate]
+C --> D[_formatSheetName: Products en, direction id-en]
+D --> E{Translation sheet exists?}
+E -->|yes| F[Translate this row, write to the matching row]
+E -->|no| G[Create the sheet, copy headers, translate all rows]
+F --> H[markTranslationSheet: IS_TRANSLATION_FOR metadata]
+G --> H
+H --> I[lockTranslationSheets: hide and protect]
 ```
 
 ---

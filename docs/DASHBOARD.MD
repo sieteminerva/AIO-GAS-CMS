@@ -7,9 +7,8 @@ The Dashboard Builder provides a framework for defining, storing, and rendering 
 ## Architecture
 
 ```flowchart
-flowchart TD
 Service[DashboardBuilderService]
-Service -->|getDefinitions| Store[(DashboardBuilderRegistry)]
+Service -->|getDefinitions| Store[DashboardBuilderRegistry]
 Service -->|getLayout| Store
 Service -->|setDashboards / setLayout| Store
 Service -->|refreshNativeDashboard| Native[Google Sheets dashboard]

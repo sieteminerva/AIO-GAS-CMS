@@ -3,7 +3,6 @@
 One spreadsheet, one Apps Script project, two runtimes. This page walks the path a request takes in six parts; the deep dives live in [Server](./SERVER.MD), [Client](./CLIENT.MD) and [Build System](./BUILD.MD).
 
 ```flowchart
-flowchart TD
 Sheet[Google Sheet: data + headers as the schema]
 Sheet -->|sheet id, notes, props| Server[Server runtime: src-server]
 Server -->|bound Apps Script library| App[AppLoader: spreadsheet, properties, cache]

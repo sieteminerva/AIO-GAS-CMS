@@ -282,7 +282,7 @@ Compiles to `content.options` (filled by the server) and `config.useLabel`.
 
 The uploader only reports raw `File` objects. To actually store them, the owning form must opt
 into a `config.files` policy; the CMS forms already do
-(`files: (files) => ClientUtils.filesForDrive(files)` in `AioViewFactory`), and the server's
+(`files: (files) => FileUploader.toDrivePayload(files)` in `AioViewFactory`), and the server's
 `submitFormRecord` uploads the resulting `bytes` to Drive. Details in
 [File Upload](./FILE_UPLOAD.MD#client-wiring).
 
