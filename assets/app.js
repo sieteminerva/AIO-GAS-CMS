@@ -120,7 +120,8 @@
     });
   }
 
-  function showError(page, error) {    var message = new UI.MessageBuilder({ persist: true, type: "warning", id: "docs-error" });
+  function showError(page, error) {
+    var message = new UI.MessageBuilder({ persist: true, type: "warning", id: "docs-error" });
     var element = message.prepare({
       header: "Could not load " + page.label,
       message:
