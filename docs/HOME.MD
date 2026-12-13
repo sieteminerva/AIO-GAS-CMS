@@ -1,4 +1,4 @@
-# Google Sheets CMS — Wiki
+# AIO-GAS-CMS — Wiki
 
 Turn Google Sheets into a high-performance headless CMS and REST API — zero hosting, zero servers, zero cost.
 

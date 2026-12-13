@@ -100,9 +100,9 @@
       "title": "Extending",
       "items": [
         {
-          "label": "Custom Features",
-          "route": "custom-features",
-          "file": "CUSTOM_FEATURES.MD"
+          "label": "CMS GUI",
+          "route": "cms-gui",
+          "file": "CMS_GUI.MD"
         },
         {
           "label": "Module Development",

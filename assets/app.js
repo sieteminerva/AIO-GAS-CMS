@@ -196,7 +196,7 @@
     }
 
     markActive(route);
-    document.title = page.label + " · AIO Sheets CMS";
+    document.title = page.label + " · AIO-GAS-CMS";
     mainEl.setAttribute("aria-busy", "true");
 
     try {
@@ -214,7 +214,7 @@
     } catch (error) {
       if (mine !== ticket) return;
       showError(page, error);
-      document.title = "Not found · AIO Sheets CMS";
+      document.title = "Not found · AIO-GAS-CMS";
     } finally {
       if (mine === ticket) mainEl.setAttribute("aria-busy", "false");
     }

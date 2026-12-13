@@ -1,4 +1,4 @@
-# Custom Features
+# CMS GUI
 
 AIO-GAS-CMS ships as a working app, not a fixed one. Every surface — the spreadsheet
 menu, the settings tabs, the data-entry forms, the form editor and the optional modules —
@@ -16,11 +16,11 @@ The spreadsheet menu is an **AST**, not a list of hard-coded labels. It lives in
 `CMS_CONFIG_MANIFEST.MENU_SCHEMA` and is compiled by `GUIBuilder/MenuBuilder.js` on every
 `onOpen`.
 
-| Node        | Shape                                             | Result                                    |
-| ----------- | ------------------------------------------------- | ----------------------------------------- |
-| `item`      | `{ type, title, action }`                         | One clickable entry                       |
+| Node        | Shape                                             | Result                                     |
+| ----------- | ------------------------------------------------- | ------------------------------------------ |
+| `item`      | `{ type, title, action }`                         | One clickable entry                        |
 | `submenu`   | `{ type, title, items[] }`                        | One nested group (items recurse)           |
-| `separator` | `{ type }`                                        | A horizontal rule                         |
+| `separator` | `{ type }`                                        | A horizontal rule                          |
 | `dynamic`   | `{ type, condition, item }` or `isTrue`/`isFalse` | Entry that appears or changes at open time |
 
 ```js
@@ -48,7 +48,11 @@ The **📖 Read Documentation** entry opens `CMS_CONFIG_MANIFEST.DOCUMENTATION_U
 site — so a deployment always points at the current docs, never at an external snippet.
 
 > The native menu only exists inside the spreadsheet UI, so it cannot be captured from
-> `npm run dev`. The block above is the exact AST the menu is built from.
+> `npm run dev`. The screenshots below come from a live deployment.
+
+![Custom menu — top level](./assets/images/custom-menu_2.png)
+![Custom menu — Modules submenu, entries resolved at open time](./assets/images/custom-menu_1.png)
+![Custom menu — nested Translation submenu](./assets/images/custom-menu_4.png)
 
 ---
 
@@ -58,7 +62,27 @@ site — so a deployment always points at the current docs, never at an external
 property/cache keys those values live under. Opening ⚙️ Settings renders the tabbed editor
 (Settings page controller); each tab submits through the same `_updateData` bridge.
 
-![Settings — REST API deployment tab](./assets/images/settings-rest-api.png)
+![Settings — menu entry](./assets/images/custom-menu_6.png)
+
+### Language
+
+![Settings — Language tab, source language](./assets/images/settings-language_dialog_1.png)
+![Settings — Language tab, translation source](./assets/images/settings-language_dialog_2.png)
+
+### Google
+
+![Settings — Google tab](./assets/images/settings-google_dialog.png)
+
+### Developer
+
+![Settings — Developer tab](./assets/images/settings-developer_dialog.png)
+
+### Deployment
+
+![Settings — REST API deployment tab 1](./assets/images/settings-deployment_dialog_1.png)
+![Settings — REST API deployment tab 2](./assets/images/settings-deployment_dialog_2.png)
+![Settings — REST API deployment tab 3](./assets/images/settings-deployment_dialog_3.png)
+![Settings — REST API deployment tab 4](./assets/images/settings-deployment_dialog_4.png)
 
 The **Deployment** tab is also the live REST API reference: every method renders its call
 snippet, endpoint, payload and a short note in one code block (copy buttons included), so
@@ -82,7 +106,8 @@ against it.
 { "title": "Segment", "type": "select", "range": "SegmentRange", "required": true }
 ```
 
-![Form Input — rendered from header notes](./assets/images/form-input.png)
+![Forms submenu — Input Data and Form Editor](./assets/images/custom-menu_3.png)
+![Form Input — rendered from header notes](./assets/images/form-input_sidebar.png)
 
 Rules worth remembering:
 
@@ -102,7 +127,7 @@ The Form Editor lists every sheet, one accordion entry per field. Each entry is 
 attribute matrix (type chooser + one control per attribute) plus two schema rows this
 project adds on top of the library matrix.
 
-![Form Editor](./assets/images/form-editor.png)
+![Form Editor — attribute matrix](./assets/images/form-editor_sidebar_1.png)
 
 The **range** row is the options source for `select`, `dropdown` and `radio`:
 
@@ -111,7 +136,7 @@ The **range** row is the options source for `select`, `dropdown` and `radio`:
 - **Create** makes a named range from the field's own header cell (the column below row 1)
   and refreshes the list — no trip to the spreadsheet UI.
 
-![Form editor — attribute matrix with the range row](./assets/images/form-editor-schema-rows.png)
+![Form editor — attribute matrix with the range row](./assets/images/form-editor_sidebar_2.png)
 
 `radio` and `checkbox` also get a **view** row. It defaults to `toggle`, so a saved node
 always carries `config.view: "toggle"` instead of relying on the library default.
@@ -127,12 +152,16 @@ through `_updateData("HEADERS", …)`.
 is switched on from 🧩 Modules. The page is one tab per schema group, each with its own
 form and **Update**.
 
-![Website Profile — one tab per schema group](./assets/images/profile-tabs.png)
+![Modules menu — Website Profile switched on](./assets/images/custom-menu_5.png)
+
+![Website Profile — one tab per schema group](./assets/images/profile-dialog_form_1.png)
+
+![Website Profile — Company Contact](./assets/images/profile-dialog_form_2.png)
 
 The Address group is a cascade picker: the stored postal code is resolved once and every
 level is preselected, so a slow child level never strands its parents.
 
-![Website Profile — address cascade](./assets/images/profile-address.png)
+![Website Profile — address cascade](./assets/images/profile-dialog_form_3.png)
 
 On submit the page writes both halves of every level (`province` + `provinceName`,
 `city` + `cityName`, …) into the `profile` record, which is the row the landing site reads.
