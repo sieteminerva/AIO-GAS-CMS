@@ -1,5 +1,7 @@
 # Extension Module Development
 
+> ⚠️ Internal — maintainer documentation. Not part of the user guide.
+
 An extension module is a **separate Apps Script library** that plugin into the core CMS. The core never names a module: a module registers itself through `CORE.registerModule()`, and the map in `build.config.json` is what the dev server and build pipeline read.
 
 ```

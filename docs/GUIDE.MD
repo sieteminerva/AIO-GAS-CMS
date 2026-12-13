@@ -1,4 +1,6 @@
-# CMS GUI
+# The App
+
+> **Untuk:** pemakai — everything on this page happens inside the spreadsheet menu.
 
 AIO-GAS-CMS ships as a working app, not a fixed one. Every surface — the spreadsheet
 menu, the settings tabs, the data-entry forms, the form editor and the optional modules —
@@ -212,27 +214,14 @@ On submit the page writes both halves of every level (`province` + `provinceName
 
 ---
 
-## 6. Custom module
+## 6. Modules
 
-A module is a folder under `src-modules/` with an `aio.config.json`, a server entry and an
-optional client entry. It can contribute:
+Modules are optional surfaces you switch on and off from **🧩 Modules**. A module can add a
+sheet, a menu entry and a page — Website Profile is one, Translation is another. Switching a
+module on adds all three; switching it off removes them and leaves the stored rows untouched.
 
-- **Settings tabs** — register a factory through `SettingsPageController.addTab()`;
-  the factory receives the page's own builders, so a module never imports `@aio-ui`
-  directly.
-- **Menu entries** — declare them from the module's `MOUNT`/manifest hook.
-- **Sheets** — declare tables through the same `ensureTable(schema)` contract the core uses.
-
-```
-src-modules/my-module/
-├── aio.config.json      # id, label, entitlements, server/client entry points
-├── Code.js              # server entry — receives the CORE container
-└── client.json          # optional client UI declarations
-```
-
-Modules are gated twice: `MODULES` in the manifest says what may run, and the entitlement
-record decides what is actually unlocked for this spreadsheet. See
-[Module Development](./MODULE_DEVELOPMENT.MD) for the full contract.
+Which modules your installation may run is decided by the provider, not by the spreadsheet.
+Building a new module is a maintainer job and is documented with the internals.
 
 ---
 
@@ -240,5 +229,3 @@ record decides what is actually unlocked for this spreadsheet. See
 
 - [Input Configuration](./INPUT_CONFIGURATION.MD) — the JSON note in full.
 - [Settings Reference](./SETTINGS_REFERENCE.MD) — every setting key.
-- [Module Development](./MODULE_DEVELOPMENT.MD) — building a module.
-- [REST API Reference](./REST_API.MD) — the endpoints the forms feed.

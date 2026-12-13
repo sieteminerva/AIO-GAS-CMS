@@ -1,5 +1,8 @@
 # Troubleshooting
 
+> **Untuk:** pemakai dan consumer developer. Build and library failures are provider-side
+> and are documented internally.
+
 Common issues and how to fix them.
 
 ---
@@ -36,9 +39,7 @@ Common issues and how to fix them.
 
 **Fix:**
 
-1. Run `npm run build` to regenerate `src-server/library/` and `src-server/client/`
-2. Run `clasp push` to upload the new artifacts
-3. Reload the spreadsheet
+2. If it still happens, ask your provider to redeploy the library
 
 ### Forms show "Loading..." forever
 
@@ -142,29 +143,6 @@ Common issues and how to fix them.
 
 ---
 
-## Build
-
-### `npm run build` fails
-
-**Cause:** Dependencies not installed or build config mismatch.
-
-**Fix:**
-
-1. Run `npm install` to install dependencies
-2. Check `build.config.json` for correct file paths
-3. Ensure all `files` entries in `build.config.json` point to existing source files
-
-### `clasp push` fails with auth error
-
-**Cause:** clasp login expired.
-
-**Fix:**
-
-1. Run `clasp login` to re-authenticate
-2. Verify `.clasp.json` points to the correct Script ID
-
----
-
 ## Data Integrity
 
 ### Row not found for update/delete
@@ -182,8 +160,8 @@ Common issues and how to fix them.
 
 **Fix:**
 
-1. This was fixed in the latest version — developer metadata errors no longer block Properties persistence
-2. Update to the latest code and rebuild
+1. This was fixed in the latest library version — developer metadata errors no longer block Properties persistence
+2. If you still see it, ask your provider to refresh the library deployment
 
 ---
 
@@ -195,4 +173,5 @@ For server-side debugging:
 - Check **Extensions → Apps Script → Executions** for error logs
 - Check the browser console (F12) for client-side telemetry logs
 
-For build issues, see [Build System](./BUILD.MD).
+For build issues, there is nothing to do in the consumer realm — the library is built and
+pushed by the provider.

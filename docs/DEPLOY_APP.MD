@@ -1,163 +1,84 @@
-# Deployment
+# Deploy as Web App
 
-How to deploy the CMS to Google Apps Script and get your API endpoint.
+> **Untuk:** consumer developer — the person who owns the spreadsheet's bound script project.
 
----
-
-## Prerequisites
-
-- A Google account
-- The template spreadsheet copied to your Drive (see [Getting Started](./GETTING_STARTED.MD))
-- [clasp](https://github.com/google/clasp) installed globally: `npm install -g @google/clasp`
+Publishing the endpoint is the only step between a working CMS and a URL your website can
+call. There is no build step in the consumer realm: `doGet`/`doPost` are already in
+`Code.js`, and the logic lives in the library.
 
 ---
 
-## Development Workflow
+## 1. First-time deployment
 
-### 1. Clone the Project Locally
+1. Open the spreadsheet → **Extensions → Apps Script**.
+2. Click **Deploy → New deployment**.
+3. Select type **Web app**.
+4. Configure:
 
-```bash
-git clone {repo-url}
-cd google-sheet-cms
-npm install
-```
-
-### 2. Login with clasp
-
-```bash
-clasp login
-```
-
-This opens a browser to authorize clasp to access your Apps Script projects.
-
-### 3. Link to Your Spreadsheet
-
-Open the spreadsheet, go to **Extensions → Apps Script**, copy the Script ID from **Project Settings**, then:
-
-```bash
-clasp clone {scriptId} --rootDir src-server
-```
-
-> This clones the existing server code so clasp knows which project to push to.
-
-### 4. Edit and Build
-
-```bash
-# Develop UI locally with hot-reload
-npm run dev
-
-# Build for GAS deployment
-npm run build
-```
-
-### 5. Push to Apps Script
-
-```bash
-clasp push
-```
-
-This uploads all `src-server/` files to the bound Apps Script project.
-
----
-
-## Web App Deployment
-
-### First-Time Deployment
-
-1. After `clasp push`, open the spreadsheet
-2. Go to **Extensions → Apps Script**
-3. Click **Deploy → New deployment** (top right)
-4. Select type: **Web App**
-5. Configure:
    | Setting | Value |
-   |---------|-------|
-   | Description | `Production` (or version label) |
+   | --- | --- |
+   | Description | `Production` |
    | Execute as | `Me` (your Google account) |
-   | Who has access | `Anyone` (for public API) or `Anyone with Google account` |
-6. Click **Deploy**
-7. **Copy the Web App URL** — this is your API endpoint
+   | Who has access | `Anyone` for a public API, `Anyone with a Google account` otherwise |
 
-### Update Deployment
-
-After pushing changes:
-
-1. Go to **Extensions → Apps Script**
-2. Click **Deploy → Manage deployments**
-3. Click the pencil icon (✏️) on your deployment
-4. Set version to **New version**
-5. Click **Deploy**
-
-> The URL stays the same — no need to update your frontend.
-
----
-
-## API Endpoint URL
+5. Click **Deploy** and authorise the scopes (`spreadsheets`, `drive`,
+   `script.external_request`, `script.container.ui`, `userinfo.email`).
+6. Copy the **Web app URL** — that is your endpoint.
 
 ```
 https://script.google.com/macros/s/{deploymentId}/exec
 ```
 
-Test it:
+## 2. Your API key
+
+The key lives in **⚙️ Settings → Deployment** together with the endpoint URL; the panel gives
+you both values with one-click copy, plus a `UrlFetchApp` snippet per HTTP method. Keep them
+together: the key only means something to this deployment.
+
+## 3. Test it
 
 ```bash
-curl "https://script.google.com/macros/s/{deploymentId}/exec?sheet=Posts"
+curl "https://script.google.com/macros/s/{deploymentId}/exec?sheet=Posts&apiKey={key}"
 ```
 
----
+A JSON body with `data` and pagination metadata means the whole chain works: deployment →
+`doGet` → library → Gviz.
 
-## OAuth Scopes
+## 4. Updating
 
-The app requests these scopes (`appsscript.json`):
+After the library is rebuilt and pushed (the provider does that), a deployment keeps serving
+its pinned version until you change it:
 
-| Scope                     | Purpose                               |
-| ------------------------- | ------------------------------------- |
-| `script.external_request` | GViz API calls for data queries       |
-| `drive`                   | File upload/download                  |
-| `spreadsheets`            | Read/write sheet data                 |
-| `script.container.ui`     | Custom menus and sidebars             |
-| `userinfo.email`          | Record user email on form submissions |
+1. **Deploy → Manage deployments** → pencil icon on the current deployment.
+2. Version → **New version** → **Deploy**.
 
----
+> The URL never changes, so no frontend has to be updated.
 
-## Build Commands
+## 5. Production checklist
 
-| Command             | Purpose                                            |
-| ------------------- | -------------------------------------------------- |
-| `npm run dev`       | Vite dev server with hot-reload for UI development |
-| `npm run build`     | Full GAS build: compile + wrap → `src-server/`     |
-| `npm run build:gas` | Same as `npm run build`                            |
-| `clasp push`        | Push `src-server/` to Apps Script                  |
-| `npm run preview`   | Preview built output locally                       |
-| `npm run docs`      | Generate JSDoc documentation                       |
+- [ ] Deployment type is **Web app**, access is **Anyone** (or Google account)
+- [ ] A strong API key is set in Settings
+- [ ] `maxFileSize` and `maxUpload` match what your forms expect
+- [ ] `debugMode` is `OFF` or `INFO` (not `DATA`)
+- [ ] `vars` → *Exclude Sheets* / *Exclude Headers* are correct
+- [ ] GET, POST create, POST update and POST delete all tested
+- [ ] Translation and file upload tested if enabled
 
----
+## 6. Common issues
 
-## Production Checklist
+| Issue | Fix |
+| --- | --- |
+| Endpoint returns HTML, not JSON | Deployment type is **Web app**, not API Executable |
+| "You do not have permission" | Set *Who has access* to **Anyone** |
+| 401 Unauthorized | `apiKey` mismatch — compare Settings with the request |
+| 404 Sheet not found | Sheet name is case-sensitive; translation sheets are not queryable |
 
-- [ ] Run `npm run build` before pushing
-- [ ] Set a strong `apiKey` in Settings
-- [ ] Configure `maxFileSize` and `maxUpload` limits
-- [ ] Set `debugMode` to `OFF` or `MINIMAL` (not `DATA`)
-- [ ] Verify the `vars` sheet has correct `Exclude Sheets` / `Exclude Headers`
-- [ ] Test GET, POST create, POST update, POST delete
-- [ ] Verify translation is working (if enabled)
-- [ ] Verify file uploads are working (if used)
+More: [Troubleshooting](./TROUBLESHOOTING.MD).
 
 ---
 
-## Common Issues
+## See also
 
-| Issue                                 | Solution                                                         |
-| ------------------------------------- | ---------------------------------------------------------------- |
-| "Script not found" on clasp push      | Re-clone with correct Script ID from Project Settings            |
-| 401 on API calls                      | Check `apiKey` matches in Settings and request                   |
-| Deployment URL returns HTML, not JSON | Ensure deployment is set to "Web App" type, not "API Executable" |
-| "You do not have permission"          | Set "Who has access" to "Anyone" in deployment config            |
-
----
-
-## Next
-
-- [REST API Reference](./REST_API.MD) — full API documentation
-- [Getting Started](./GETTING_STARTED.MD) — first-time setup
-- [Troubleshooting](./TROUBLESHOOTING.MD) — more common issues
+- [Your Consumer App](./CONSUMER.MD) — the two files that make this endpoint possible.
+- [REST API Reference](./REST_API.MD) — parameters, bodies, error codes.
+- [Getting Started](./GETTING_STARTED.MD) — the path from template to first record.

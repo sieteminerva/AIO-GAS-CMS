@@ -1,5 +1,7 @@
 # Dashboard Builder
 
+> ⚠️ Internal — maintainer documentation. Not part of the user guide.
+
 The Dashboard Builder provides a framework for defining, storing, and rendering dashboards using Google Sheets' native table features.
 
 ---

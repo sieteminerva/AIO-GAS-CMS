@@ -2,6 +2,10 @@
 
 Have your CMS running in less than 3 minutes.
 
+> **Two ways in.** If you only want the spreadsheet app — forms, settings, modules — follow
+> the five steps below and stop at Step 4. If you also need a website to read the data, Step 5
+> publishes the endpoint; [Your Consumer App](./CONSUMER.MD) explains the two files behind it.
+
 ---
 
 ## Step 1: Copy the Template
@@ -59,7 +63,14 @@ The record appears in your `Posts` sheet with auto-generated UUID and timestamp.
 
 ---
 
-## Step 5: Make Your First API Call
+## Step 5 (optional): Make Your First API Call
+
+Skip this step if you only use the spreadsheet.
+
+> **Deploy first.** The endpoint below only answers after the project is deployed as a
+> **Web App** — otherwise Google returns an HTML authorisation page or a 404. See
+> [Deploy as Web App](./DEPLOY_APP.MD) and Google's
+> [web app guide](https://developers.google.com/apps-script/guides/web).
 
 Open the Settings sidebar and copy your Deployment URL + API Key, then:
 
@@ -87,8 +98,10 @@ See [Settings Reference](./SETTINGS_REFERENCE.MD) for every option.
 
 ## Next Steps
 
+- [The App](./GUIDE.MD) — the menu, forms, settings tabs and modules, with screenshots
+- [Fields & Form Editor](./FIELDS.MD) — change a field without touching JSON
 - [REST API Reference](./REST_API.MD) — integrate with your frontend
 - [Input Configuration](./INPUT_CONFIGURATION.MD) — customize form fields
 - [Translation](./TRANSLATION.MD) — set up auto-translate for multilingual sites
 - [File Upload](./FILE_UPLOAD.MD) — accept file attachments
-- [Deployment](./DEPLOYMENT.MD) — deploy to production
+- [Deploy as Web App](./DEPLOY_APP.MD) — publish the endpoint for production

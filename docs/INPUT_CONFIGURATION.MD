@@ -284,7 +284,7 @@ The uploader only reports raw `File` objects. To actually store them, the owning
 into a `config.files` policy; the CMS forms already do
 (`files: (files) => FileUploader.toDrivePayload(files)` in `AioViewFactory`), and the server's
 `submitFormRecord` uploads the resulting `bytes` to Drive. Details in
-[File Upload](./FILE_UPLOAD.MD#client-wiring).
+[File Upload](./FILE_UPLOAD.MD).
 
 ### 5.5 Grouped textarea
 
@@ -332,7 +332,7 @@ Carried over without change: `type`, `title`, `placeholder`, `required`, `disabl
 
 ## See also
 
-- [Client Architecture](./CLIENT.MD) — where `compileHeader()` and `AioViewFactory` live
+- [Fields & Form Editor](./FIELDS.MD) — the friendly way to edit these notes
 - [File Upload](./FILE_UPLOAD.MD) — the `file` type and `UploadService`
 - [Settings Reference](./SETTINGS_REFERENCE.MD) — the settings forms built from the same schema
 - [REST API](./REST_API.MD) — how `content.name` becomes the JSON key

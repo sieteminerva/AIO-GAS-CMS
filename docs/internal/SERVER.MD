@@ -1,5 +1,7 @@
 # 🖥️ Server-Side Architecture
 
+> ⚠️ Internal — maintainer documentation. Not part of the user guide.
+
 ---
 
 ### Directory Structure

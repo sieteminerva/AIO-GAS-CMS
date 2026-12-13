@@ -1,51 +1,61 @@
 {
-  "default": "home",
+  "default": "getting-started",
   "groups": [
     {
-      "title": "Getting Started",
+      "title": "Start Here",
       "items": [
-        {
-          "label": "Overview",
-          "route": "home",
-          "file": "HOME.MD"
-        },
         {
           "label": "Getting Started",
           "route": "getting-started",
           "file": "GETTING_STARTED.MD"
-        },
-        {
-          "label": "Deployment",
-          "route": "deployment",
-          "file": "DEPLOYMENT.MD"
         }
       ]
     },
     {
-      "title": "Core Concepts",
+      "title": "Use The CMS",
       "items": [
         {
-          "label": "How It Works",
-          "route": "architecture",
-          "file": "ARCHITECTURE.MD"
+          "label": "The App",
+          "route": "guide",
+          "file": "GUIDE.MD"
         },
         {
-          "label": "Input Configuration",
-          "route": "input-configuration",
-          "file": "INPUT_CONFIGURATION.MD"
+          "label": "Fields & Form Editor",
+          "route": "fields",
+          "file": "FIELDS.MD"
         },
         {
-          "label": "Settings Reference",
+          "label": "Settings",
           "route": "settings-reference",
           "file": "SETTINGS_REFERENCE.MD"
+        },
+        {
+          "label": "Translation",
+          "route": "translation",
+          "file": "TRANSLATION.MD"
+        },
+        {
+          "label": "File Upload",
+          "route": "file-upload",
+          "file": "FILE_UPLOAD.MD"
+        },
+        {
+          "label": "Troubleshooting",
+          "route": "troubleshooting",
+          "file": "TROUBLESHOOTING.MD"
         }
       ]
     },
     {
-      "title": "API & Integration",
+      "title": "Build With The API",
       "items": [
         {
-          "label": "Consumer API",
+          "label": "Your Consumer App",
+          "route": "consumer",
+          "file": "CONSUMER.MD"
+        },
+        {
+          "label": "CORE API",
           "route": "api",
           "file": "API.MD"
         },
@@ -60,64 +70,59 @@
           "file": "CHEATSHEET.MD"
         },
         {
-          "label": "File Upload",
-          "route": "file-upload",
-          "file": "FILE_UPLOAD.MD"
-        },
-        {
-          "label": "Translation",
-          "route": "translation",
-          "file": "TRANSLATION.MD"
+          "label": "Deploy as Web App",
+          "route": "deploy-app",
+          "file": "DEPLOY_APP.MD"
         }
       ]
     },
     {
-      "title": "Architecture",
+      "title": "Reference",
       "items": [
+        {
+          "label": "Input Configuration",
+          "route": "input-configuration",
+          "file": "INPUT_CONFIGURATION.MD"
+        }
+      ]
+    },
+    {
+      "title": "Internal (maintainer)",
+      "items": [
+        {
+          "label": "How It Works",
+          "route": "architecture",
+          "file": "internal/ARCHITECTURE.MD"
+        },
         {
           "label": "Server",
           "route": "server",
-          "file": "SERVER.MD"
+          "file": "internal/SERVER.MD"
         },
         {
           "label": "Client",
           "route": "client",
-          "file": "CLIENT.MD"
+          "file": "internal/CLIENT.MD"
         },
         {
           "label": "Build System",
           "route": "build",
-          "file": "BUILD.MD"
+          "file": "internal/BUILD.MD"
         },
         {
-          "label": "Dashboard Builder",
-          "route": "dashboard",
-          "file": "DASHBOARD.MD"
-        }
-      ]
-    },
-    {
-      "title": "Extending",
-      "items": [
-        {
-          "label": "CMS GUI",
-          "route": "cms-gui",
-          "file": "CMS_GUI.MD"
+          "label": "Building the Library",
+          "route": "build-library",
+          "file": "internal/BUILD_LIBRARY.MD"
         },
         {
           "label": "Module Development",
           "route": "module-development",
-          "file": "MODULE_DEVELOPMENT.MD"
-        }
-      ]
-    },
-    {
-      "title": "Support",
-      "items": [
+          "file": "internal/MODULE_DEVELOPMENT.MD"
+        },
         {
-          "label": "Troubleshooting",
-          "route": "troubleshooting",
-          "file": "TROUBLESHOOTING.MD"
+          "label": "Dashboard Builder",
+          "route": "dashboard",
+          "file": "internal/DASHBOARD.MD"
         }
       ]
     }

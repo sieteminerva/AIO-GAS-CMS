@@ -1,5 +1,7 @@
 # How It Works
 
+> ⚠️ Internal — maintainer documentation. Not part of the user guide.
+
 One spreadsheet, one Apps Script project, two runtimes. This page walks the path a request takes in six parts; the deep dives live in [Server](./SERVER.MD), [Client](./CLIENT.MD) and [Build System](./BUILD.MD).
 
 ```flowchart
@@ -83,4 +85,4 @@ Details: [Input Configuration](./INPUT_CONFIGURATION.MD).
 
 `npm run build` runs `vite build --mode gas:ts:multi`. The Apps Script build plugin writes `*.js.html` / `*.css.html` into `src-server/client/` and regenerates `include.js`. Push the library and the consumer project, then open the spreadsheet — the menu is already there.
 
-Deployment steps: [Build System](./BUILD.MD) and [Deployment](./DEPLOYMENT.MD).
+Deployment steps: [Build System](./BUILD.MD) and [Deploy as Web App](./DEPLOY_APP.MD).

@@ -2,6 +2,13 @@
 
 Your spreadsheet is automatically exposed as a REST JSON API via Google Apps Script web app deployment.
 
+> **The API only exists after deployment.** Until the project is deployed as a **Web App**, the
+> `/exec` URL you see in Settings does not answer with JSON — Google returns its authorisation
+> page (HTML) or a 404, because no web app is listening yet. Deploying is a one-time switch;
+> see [Deploy as Web App](./DEPLOY_APP.MD). Google's own reference for that switch:
+> [Web Apps · Apps Script](https://developers.google.com/apps-script/guides/web).
+> The endpoint and key are shown together in [Settings → Deployment](./GUIDE.MD#deployment).
+
 ---
 
 ## Base URL
@@ -10,7 +17,7 @@ Your spreadsheet is automatically exposed as a REST JSON API via Google Apps Scr
 https://script.google.com/macros/s/{deploymentId}/exec
 ```
 
-Get your `deploymentId` from [Deployment](./DEPLOYMENT.MD).
+Get your `deploymentId` from [Deploy as Web App](./DEPLOY_APP.MD).
 
 ---
 

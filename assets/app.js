@@ -25,7 +25,14 @@
 
   var NAV_URL = "./assets/nav.json";
   var DOCS_DIR = "./docs/";
-  var DEFAULT_ROUTE = "home";
+  var DEFAULT_ROUTE = "getting-started";
+  // Old routes kept alive so bookmarks and the in-app documentation dialog never 404.
+  var ALIASES = {
+    home: "getting-started",
+    deployment: "deploy-app",
+    "cms-gui": "guide",
+    "custom-features": "guide",
+  };
   var DOC_LINK = /^\.?\/?([A-Za-z0-9 _-]+)\.md(?:#(.*))?$/i;
   var EXTERNAL = /^[a-z][a-z0-9+.-]*:/i;
   // `![alt](./images/x.png)` on its own line. The Markdown builder has no image node, so
@@ -37,6 +44,7 @@
   var config = { default: DEFAULT_ROUTE, groups: [] };
   var router = null;
   var ticket = 0;
+  var pendingAnchor = "";
 
   /** `GETTING_STARTED.MD` → `getting-started` */
   function routeOf(file) {
@@ -91,9 +99,27 @@
     navEl.replaceChildren(fragment);
   }
 
-  function go(route) {
+  function go(route, anchor) {
+    pendingAnchor = anchor || "";
     closeNav();
     if (router) router.navigate(route);
+  }
+
+  /**
+   * Scrolls to a `#section` anchor. The Markdown builder does not guarantee heading ids,
+   * so fall back to matching the heading text against the slug in the link.
+   */
+  function scrollToAnchor(anchor) {
+    pendingAnchor = "";
+    if (!anchor) return;
+    var target = document.getElementById(anchor);
+    if (!target) {
+      var slug = String(anchor).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      target = Array.prototype.find.call(mainEl.querySelectorAll("h1, h2, h3, h4"), function (heading) {
+        return String(heading.textContent).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") === slug;
+      });
+    }
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   /** Converts `./PAGE.MD` links inside rendered Markdown into hash routes. */
@@ -115,7 +141,7 @@
 
       link.addEventListener("click", function (event) {
         event.preventDefault();
-        go(route);
+        go(route, match[2]);
       });
     });
   }
@@ -188,7 +214,9 @@
 
   async function render(state) {
     var mine = ++ticket;
-    var route = state && pages.has(state.route) ? state.route : config.default;
+    var wanted = state && state.route ? state.route : config.default;
+    var route = pages.has(wanted) ? wanted : ALIASES[wanted];
+    if (!route || !pages.has(route)) route = config.default;
     var page = pages.get(route);
 
     if (!page) {
@@ -211,6 +239,7 @@
       mainEl.replaceChildren(article);
 
       window.scrollTo(0, 0);
+      scrollToAnchor(pendingAnchor);
       mainEl.focus({ preventScroll: true });
     } catch (error) {
       if (mine !== ticket) return;
@@ -241,7 +270,7 @@
     router = new UI.HashRouter({
       defaultRoute: config.default || DEFAULT_ROUTE,
       initialTheme: "default",
-      validRoutes: Array.from(pages.keys()),
+      validRoutes: Array.from(pages.keys()).concat(Object.keys(ALIASES)),
       onRouteChanged: onRoute,
     });
 

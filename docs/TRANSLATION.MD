@@ -1,5 +1,7 @@
 # Translation (i18n)
 
+> **Untuk:** pemakai (Settings → Language) dan consumer developer (`?lang=`).
+
 The CMS includes a built-in **auto-translation engine** powered by Google Translate (`LanguageApp`). It clones your source data into language-specific sheets, isolates translatable columns, and keeps translations synchronized on every insert/update.
 
 ---

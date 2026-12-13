@@ -137,4 +137,5 @@ Full parameters, payloads and error codes: [REST API Reference](./REST_API.MD). 
 
 - [Input Configuration](./INPUT_CONFIGURATION.MD) — the `{ content, config }` header contract.
 - [Settings Reference](./SETTINGS_REFERENCE.MD) — every stored setting.
-- [How It Works](./ARCHITECTURE.MD) — where each piece runs.
+- [Your Consumer App](./CONSUMER.MD) — the shell that calls these methods.
+- [Deploy as Web App](./DEPLOY_APP.MD) — publish `doGet` / `doPost`.

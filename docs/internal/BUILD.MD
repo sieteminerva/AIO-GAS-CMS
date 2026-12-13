@@ -1,5 +1,7 @@
 # Apps Script Build System
 
+> ⚠️ Internal — maintainer documentation. Not part of the user guide.
+
 This project uses a single GAS-oriented build pipeline. The source of truth is `build.config.json`, and the build is executed by the custom Vite plugin in `apps-script.build.plugin.js`.
 
 The goal is simple:

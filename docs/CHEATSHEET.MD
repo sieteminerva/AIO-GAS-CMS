@@ -8,6 +8,11 @@
 https://script.google.com/macros/s/{deploymentId}/exec
 ```
 
+This URL answers only after the project is deployed as a **Web App** — see
+[Deploy as Web App](./DEPLOY_APP.MD) and the
+[Google web app guide](https://developers.google.com/apps-script/guides/web). The URL and API
+key are listed together in [Settings → Deployment](./GUIDE.MD#deployment).
+
 ---
 
 ## Query Parameters

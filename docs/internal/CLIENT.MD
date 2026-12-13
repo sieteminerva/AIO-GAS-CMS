@@ -1,5 +1,7 @@
 # 🖥️ Client-Side Architecture
 
+> ⚠️ Internal — maintainer documentation. Not part of the user guide.
+
 ## Overview
 
 The `src-client/` directory is a **standard ES module project** built with Vite (Rolldown). It contains all the interactive UI code that runs in the browser sidebars and modals inside Google Sheets. The build pipeline transforms it into `.js.html` / `.css.html` artifacts that `HtmlService` can serve.

@@ -1,5 +1,7 @@
 # File Upload
 
+> **Untuk:** pemakai (Settings + form) dan consumer developer (`UploadService`).
+
 The CMS integrates with **Google Drive** for file storage. Files uploaded through forms or the API are stored in a dedicated Drive folder, renamed by their Drive ID for uniqueness, and returned as direct access URLs.
 
 ---
