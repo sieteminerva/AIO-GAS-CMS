@@ -15,10 +15,10 @@ call. There is no build step in the consumer realm: `doGet`/`doPost` are already
 3. Select type **Web app**.
 4. Configure:
 
-   | Setting | Value |
-   | --- | --- |
-   | Description | `Production` |
-   | Execute as | `Me` (your Google account) |
+   | Setting        | Value                                                               |
+   | -------------- | ------------------------------------------------------------------- |
+   | Description    | `Production`                                                        |
+   | Execute as     | `Me` (your Google account)                                          |
    | Who has access | `Anyone` for a public API, `Anyone with a Google account` otherwise |
 
 5. Click **Deploy** and authorise the scopes (`spreadsheets`, `drive`,
@@ -60,18 +60,19 @@ its pinned version until you change it:
 - [ ] A strong API key is set in Settings
 - [ ] `maxFileSize` and `maxUpload` match what your forms expect
 - [ ] `debugMode` is `OFF` or `INFO` (not `DATA`)
-- [ ] `vars` → *Exclude Sheets* / *Exclude Headers* are correct
+- [ ] `vars` → _Exclude Sheets_ / _Exclude Headers_ are correct
 - [ ] GET, POST create, POST update and POST delete all tested
 - [ ] Translation and file upload tested if enabled
 
 ## 6. Common issues
 
-| Issue | Fix |
-| --- | --- |
-| Endpoint returns HTML, not JSON | Deployment type is **Web app**, not API Executable |
-| "You do not have permission" | Set *Who has access* to **Anyone** |
-| 401 Unauthorized | `apiKey` mismatch — compare Settings with the request |
-| 404 Sheet not found | Sheet name is case-sensitive; translation sheets are not queryable |
+| Issue                                     | Fix                                                                                                                                                         |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Endpoint returns HTML, not JSON           | Deployment type must be **Web app** (not API Executable), and the URL must end in `/exec` (not `/dev`).                                                     |
+| "You do not have permission"              | Set _Who has access_ to **Anyone**.                                                                                                                         |
+| 401 Unauthorized                          | `apiKey` mismatch — compare **⚙ Settings → Deployment** with the request.                                                                                   |
+| 404 Sheet not found                       | Sheet name is case-sensitive; generated translation sheets are not directly queryable via `sheet=`.                                                         |
+| Code or library updates not taking effect | Editing script files does not update the live `/exec` endpoint. Go to **Deploy → Manage deployments**, click the pencil icon, and deploy a **New version**. |
 
 More: [Troubleshooting](./TROUBLESHOOTING.MD).
 

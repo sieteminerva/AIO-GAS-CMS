@@ -65,13 +65,13 @@ git branch -D wiki-publish
 
 ## 6. When the loop breaks
 
-| Symptom | Fix |
-| --- | --- |
-| `npm run build` fails | `npm install`, then check `build.config.json` paths and `files` entries |
-| `clasp push` auth error | `clasp login`, verify `.clasp.json` Script ID |
-| "Script not found" on push | Re-clone with the Script ID from Project Settings |
-| Sidebar blank after push | Rebuild, push again, reload the spreadsheet (stale `.js.html`) |
-| Metadata counters stale | Developer-metadata quota; Properties persistence no longer blocks on it |
+| Symptom                    | Fix                                                                     |
+| -------------------------- | ----------------------------------------------------------------------- |
+| `npm run build` fails      | `npm install`, then check `build.config.json` paths and `files` entries |
+| `clasp push` auth error    | `clasp login`, verify `.clasp.json` Script ID                           |
+| "Script not found" on push | Re-clone with the Script ID from Project Settings                       |
+| Sidebar blank after push   | Rebuild, push again, reload the spreadsheet (stale `.js.html`)          |
+| Metadata counters stale    | Developer-metadata quota; Properties persistence no longer blocks on it |
 
 ## See also
 

@@ -124,6 +124,12 @@ curl "https://script.google.com/macros/s/{id}/exec?sheet=Products"
 - **Incremental sync**: Subsequent inserts/updates translate only the affected row
 - **Translation sheets are hidden**: Users cannot accidentally edit them through the UI
 
+> **LanguageApp quota.** Translation calls run against Google's own `LanguageApp` service, which
+> applies a daily quota per account. The exact ceiling is not published and depends on the
+> account type, so enable translation on a large existing table in batches (a few hundred rows
+> at a time) rather than all at once, and check **Executions** if writes start failing after a
+> translation run.
+
 ---
 
 ## Next

@@ -335,4 +335,4 @@ Carried over without change: `type`, `title`, `placeholder`, `required`, `disabl
 - [Fields & Form Editor](./FIELDS.MD) — the friendly way to edit these notes
 - [File Upload](./FILE_UPLOAD.MD) — the `file` type and `UploadService`
 - [Settings Reference](./SETTINGS_REFERENCE.MD) — the settings forms built from the same schema
-- [REST API](./REST_API.MD) — how `content.name` becomes the JSON key
+- [REST API](./REST_API.MD) — `content.name` is the JSON key that `doGet` returns and `doPost` accepts

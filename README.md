@@ -5,7 +5,22 @@ the spreadsheet, plus a headless REST API that any website can read. No server t
 database to provision, no hosting bill — the spreadsheet you already have is the database,
 the file storage and the admin panel.
 
+![Forms and the Form Editor running inside Google Sheets](assets/images/form-editor_sidebar_1.png)
+
 **Live site:** https://sieteminerva.github.io/AIO-GAS-CMS/
+
+## Using this repository
+
+This repository is the **documentation site**, not the installer. You do not clone it to run
+the CMS. To start using AIO-GAS-CMS, copy the prepared template — it brings the spreadsheet,
+the bound Apps Script project and the core library with it — then follow
+[Getting Started](https://sieteminerva.github.io/AIO-GAS-CMS/#getting-started).
+
+The core itself is a **private Apps Script library**: it is referenced as a versioned
+dependency inside the copied project, not vendored into this repository. That is why the
+source you see here is Markdown and site assets only. Developers who want to pin or audit the
+library attach it in _Project Settings → Libraries_ (see
+[Your Consumer App](https://sieteminerva.github.io/AIO-GAS-CMS/#consumer)).
 
 ## Why people use it
 
@@ -35,6 +50,7 @@ a page of 20 rows — the server never pulls thousands of rows into Apps Script 
 them in memory.
 
 **The rest comes for free:**
+
 - **The schema is a header note** — one JSON note per column, so there is no model layer and
   no migration history to maintain.
 - **Uploads land in Drive** — files are stored in a folder you own, with configurable count and
@@ -62,38 +78,47 @@ wrong substrate and this project will not pretend otherwise.
 
 ## Documentation
 
-| Start here | |
-| --- | --- |
-| [Getting Started](docs/GETTING_STARTED.MD) | Copy the template, run setup, enter your first record |
+| Start here                                                                     |                                                       |
+| ------------------------------------------------------------------------------ | ----------------------------------------------------- |
+| [Getting Started](https://sieteminerva.github.io/AIO-GAS-CMS/#getting-started) | Copy the template, run setup, enter your first record |
 
-| Use the CMS | |
-| --- | --- |
-| [The App](docs/GUIDE.MD) | Menu, forms, form editor, settings tabs and modules, with screenshots |
-| [Fields & Form Editor](docs/FIELDS.MD) | Configure a column without touching JSON |
-| [Settings](docs/SETTINGS_REFERENCE.MD) | Every stored setting explained |
-| [Translation](docs/TRANSLATION.MD) | Auto-translate and `?lang=` |
-| [File Upload](docs/FILE_UPLOAD.MD) | Drive storage, limits, download URLs |
-| [Troubleshooting](docs/TROUBLESHOOTING.MD) | Common issues and fixes |
+| Use the CMS                                                                |                                                                       |
+| -------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| [The App](https://sieteminerva.github.io/AIO-GAS-CMS/#guide)               | Menu, forms, form editor, settings tabs and modules, with screenshots |
+| [Fields & Form Editor](https://sieteminerva.github.io/AIO-GAS-CMS/#fields) | Configure a column without touching JSON                              |
+| [Settings](https://sieteminerva.github.io/AIO-GAS-CMS/#settings-reference) | Every stored setting explained                                        |
+| [Translation](https://sieteminerva.github.io/AIO-GAS-CMS/#translation)     | Auto-translate and `?lang=`                                           |
+| [File Upload](https://sieteminerva.github.io/AIO-GAS-CMS/#file-upload)     | Drive storage, limits, download URLs                                  |
 
-| Build with the API | |
-| --- | --- |
-| [Your Consumer App](docs/CONSUMER.MD) | The two files you own, `initialize`, proxies, menu triggers |
-| [CORE API](docs/API.MD) | `CORE` methods and menu-trigger actions |
-| [REST API Reference](docs/REST_API.MD) | GET/POST, query params, bodies, error codes |
-| [Cheat Sheet](docs/CHEATSHEET.MD) | Copy-paste curl examples |
-| [Deploy as Web App](docs/DEPLOY_APP.MD) | Publishing the endpoint and API key |
+| Build with the API                                                          |                                                             |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| [Your Consumer App](https://sieteminerva.github.io/AIO-GAS-CMS/#consumer)   | The two files you own, `initialize`, proxies, menu triggers |
+| [CORE API](https://sieteminerva.github.io/AIO-GAS-CMS/#api)                 | `CORE` methods and menu-trigger actions                     |
+| [REST API Reference](https://sieteminerva.github.io/AIO-GAS-CMS/#rest-api)  | GET/POST, query params, bodies, error codes                 |
+| [Cheat Sheet](https://sieteminerva.github.io/AIO-GAS-CMS/#cheatsheet)       | Copy-paste curl examples                                    |
+| [Deploy as Web App](https://sieteminerva.github.io/AIO-GAS-CMS/#deploy-app) | Publishing the endpoint and API key                         |
 
-| Reference | |
-| --- | --- |
-| [Input Configuration](docs/INPUT_CONFIGURATION.MD) | The full `content` + `config` note schema |
+| Reference                                                                              |                                           |
+| -------------------------------------------------------------------------------------- | ----------------------------------------- |
+| [Input Configuration](https://sieteminerva.github.io/AIO-GAS-CMS/#input-configuration) | The full `content` + `config` note schema |
 
-| Maintainers | |
-| --- | --- |
-| [How It Works](docs/internal/ARCHITECTURE.MD) | Six-part request flow across both runtimes |
-| [Server](docs/internal/SERVER.MD) / [Client](docs/internal/CLIENT.MD) | Internals, container, controllers |
-| [Build System](docs/internal/BUILD.MD) / [Building the Library](docs/internal/BUILD_LIBRARY.MD) | Vite pipeline, clasp, push |
-| [Module Development](docs/internal/MODULE_DEVELOPMENT.MD) | Writing an extension library |
-| [Dashboard Builder](docs/internal/DASHBOARD.MD) | Registry and chart refresh |
+| Help                                                                           |                                                 |
+| ------------------------------------------------------------------------------ | ----------------------------------------------- |
+| [Support & Contact](https://sieteminerva.github.io/AIO-GAS-CMS/#support)       | Self-service links, bug reports, direct contact |
+| [Troubleshooting](https://sieteminerva.github.io/AIO-GAS-CMS/#troubleshooting) | Common issues and fixes                         |
+
+| Legal                                                                 |                                                 |
+| --------------------------------------------------------------------- | ----------------------------------------------- |
+| [Privacy Policy](https://sieteminerva.github.io/AIO-GAS-CMS/#privacy) | What is accessed, where data lives, deletion    |
+| [Terms of Service](https://sieteminerva.github.io/AIO-GAS-CMS/#terms) | Responsibilities, quotas, warranties, liability |
+
+| Maintainers                                                                                                                                           |                                            |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| [How It Works](https://sieteminerva.github.io/AIO-GAS-CMS/#architecture)                                                                              | Six-part request flow across both runtimes |
+| [Server](https://sieteminerva.github.io/AIO-GAS-CMS/#server) / [Client](https://sieteminerva.github.io/AIO-GAS-CMS/#client)                           | Internals, container, controllers          |
+| [Build System](https://sieteminerva.github.io/AIO-GAS-CMS/#build) / [Building the Library](https://sieteminerva.github.io/AIO-GAS-CMS/#build-library) | Vite pipeline, clasp, push                 |
+| [Module Development](https://sieteminerva.github.io/AIO-GAS-CMS/#module-development)                                                                  | Writing an extension library               |
+| [Dashboard Builder](https://sieteminerva.github.io/AIO-GAS-CMS/#dashboard)                                                                            | Registry and chart refresh                 |
 
 ## Repository layout
 

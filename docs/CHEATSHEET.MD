@@ -60,6 +60,17 @@ curl -X POST "https://script.google.com/macros/s/{id}/exec?sheet=Posts&apiKey=CM
   -d '{"action":"create","data":{"Title":"Hello","Category":"News"}}'
 ```
 
+```javascript
+// Browser fetch() — CORS-safe: text/plain avoids the OPTIONS preflight
+fetch("https://script.google.com/macros/s/{id}/exec?sheet=Posts&apiKey=CMSxyz", {
+  method: "POST",
+  headers: { "Content-Type": "text/plain;charset=utf-8" },
+  body: JSON.stringify({ action: "create", data: { title: "Hello", category: "News" } }),
+})
+  .then((res) => res.json())
+  .then((result) => (result.success ? console.log(result) : console.error(result.statusCode, result.message)));
+```
+
 ### POST — Update
 
 ```bash
@@ -80,30 +91,30 @@ curl -X POST "https://script.google.com/macros/s/{id}/exec?sheet=Posts&apiKey=CM
 
 ## client-side: google.script.run
 
+These are the **consumer proxies** — the only globals `google.script.run` can reach:
+
 ```javascript
-// Load sheet headers and data
-google.script.run
-  .withSuccessHandler((data) => console.log(data))
-  .withFailureHandler((err) => console.error(err))
-  .loadData();
+// Read one stored setting
+const settings = await proxy.getStoredProperties("SETTINGS_KEY");
 
-// Submit form data
-google.script.run
-  .withSuccessHandler(() => alert("Saved!"))
-  .withFailureHandler((err) => alert(err))
-  .insertTable("Posts", { Title: "Hello", Category: "News" });
+// Write one setting (the HEADERS key also rewrites the column notes)
+await proxy.updateProperty("SETTINGS_KEY", { autoTranslate: true });
 
-// Get headers schema (cached)
-google.script.run.withSuccessHandler((schema) => renderForm(schema))._getHeadersSchema();
+// Create a record; file values are uploaded to Drive first
+await proxy.submitFormRecord("Posts", { title: "Hello", category: "News" });
 
-// Update settings/config
-google.script.run
-  .withSuccessHandler(() => console.log("Settings updated"))
-  ._updateData("SETTINGS_KEY", { autoTranslate: true });
+// Read one record from a kv table (row tables: use GET with a UUID filter)
+await proxy.getRecord("profile");
 
-// Invalidate cache
-google.script.run.withSuccessHandler(() => console.log("Cache cleared"))._invalidateCache("HEADERS");
+// Form Editor option sources
+const ranges = await proxy.getNamedRanges();
+await proxy.createNamedRange("SegmentRange", sheetId, "B1");
 ```
+
+> `_loadData`, `_updateData`, `_insertTable`, `_getHeadersSchema` and `_invalidateCache` are
+> **page helpers** defined in `server-script.html` inside the bundled HTML — they wrap these
+> proxies and cache into `localStorage`. They are not consumer globals; do not re-implement
+> them in `Code.js`.
 
 ---
 

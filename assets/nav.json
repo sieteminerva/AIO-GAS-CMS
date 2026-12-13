@@ -38,11 +38,6 @@
           "label": "File Upload",
           "route": "file-upload",
           "file": "FILE_UPLOAD.MD"
-        },
-        {
-          "label": "Troubleshooting",
-          "route": "troubleshooting",
-          "file": "TROUBLESHOOTING.MD"
         }
       ]
     },
@@ -83,6 +78,36 @@
           "label": "Input Configuration",
           "route": "input-configuration",
           "file": "INPUT_CONFIGURATION.MD"
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "items": [
+        {
+          "label": "Support & Contact",
+          "route": "support",
+          "file": "SUPPORT.MD"
+        },
+        {
+          "label": "Troubleshooting",
+          "route": "troubleshooting",
+          "file": "TROUBLESHOOTING.MD"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "items": [
+        {
+          "label": "Privacy Policy",
+          "route": "privacy",
+          "file": "PRIVACY.MD"
+        },
+        {
+          "label": "Terms of Service",
+          "route": "terms",
+          "file": "TERMS.MD"
         }
       ]
     },

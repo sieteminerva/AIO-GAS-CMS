@@ -7,12 +7,14 @@ menu, the settings tabs, the data-entry forms, the form editor and the optional 
 is described by data you own. This page is the map: what to edit, what it changes, and what
 it looks like.
 
-> **Rule of thumb:** you never edit the library to customise the app. You edit the
-> manifest (`src-server/manifest.js`), the sheet header notes, or a module folder.
+> **Rule of thumb:** you never edit the library to customise the app. You edit the sheet header
+> notes, the settings tabs, or a module folder — the engine itself belongs to the provider.
 
 ---
 
 ## 1. Custom menu
+
+#### Under the hood (maintainer notes)
 
 The spreadsheet menu is an **AST**, not a list of hard-coded labels. It lives in
 `CMS_CONFIG_MANIFEST.MENU_SCHEMA` and is compiled by `GUIBuilder/MenuBuilder.js` on every
@@ -24,6 +26,8 @@ The spreadsheet menu is an **AST**, not a list of hard-coded labels. It lives in
 | `submenu`   | `{ type, title, items[] }`                        | One nested group (items recurse)           |
 | `separator` | `{ type }`                                        | A horizontal rule                          |
 | `dynamic`   | `{ type, condition, item }` or `isTrue`/`isFalse` | Entry that appears or changes at open time |
+
+That is the whole menu language. Everything below the table is how a normal deployment uses it.
 
 ```js
 // src-server/manifest.js — add one submenu between two existing entries
@@ -150,8 +154,7 @@ the headers as a form, **Form Editor** edits the headers themselves.
 
 Rules worth remembering:
 
-- `title` is the only name you author; `label`, `id` and `name` are derived
-  (`ClientUtils.compileHeader`).
+- `title` is the only name you author; `label`, `id` and `name` are derived by the CMS.
 - `range` is behaviour: it names the **named range** that feeds a `select` / `dropdown` /
   `radio` group with its options.
 - `config.view: "toggle"` renders `radio` / `checkbox` as a switch instead of the native

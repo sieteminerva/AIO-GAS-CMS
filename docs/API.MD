@@ -30,19 +30,19 @@ CRM.CORE.initialize(SPREADSHEET_ID, OAUTH_TOKEN, PROPS);
 
 ## 2. `CORE` methods
 
-| Method                              | Purpose                                                               | Returns                                        |
-| :---------------------------------- | :-------------------------------------------------------------------- | :--------------------------------------------- |
-| `initialize(id, token?, props?)`    | Stand up the container for this spreadsheet                           | `ModuleLoader`                                 |
-| `library()`                         | Lazily build or reuse the container                                   | `ModuleLoader`                                 |
-| `doGet(e)`                          | Web-app read endpoint — filters, sort, pagination, translation        | `TextOutput` / `HtmlOutput`                    |
-| `doPost(e)`                         | Web-app write endpoint — create, update, delete                       | `TextOutput` / `HtmlOutput`                    |
-| `onOpen(e)`                         | Build the spreadsheet menu                                            | `void`                                         |
-| `updateProperty(key, value, inval)` | Persist a setting; the headers key also rewrites column notes         | `boolean`                                      |
-| `getStoredProperties(key)`          | Read a stored setting                                                 | `object` (or empty)                            |
-| `submitFormRecord(sheet, formData)` | Insert or update one record; layout-aware (`table` or `kv`); files upload first | `boolean`                    |
-| `createTable(schema)`               | Idempotently create a table from a schema and record it in `_schema`  | `{ created, sheetName, layout, tableName, … }` |
-| `seedSystemTables()`                | Ensure every table in `SYSTEM_SHEETS` exists (e.g. `vars`, `profile`) | `Array<{ sheetName, created, rows }>`          |
-| `getRecord(sheetName)`              | Read one record, layout-aware (`table` → row 2, `kv` → label pairs)   | `Object`                                       |
+| Method                              | Purpose                                                                         | Returns                                        |
+| :---------------------------------- | :------------------------------------------------------------------------------ | :--------------------------------------------- |
+| `initialize(id, token?, props?)`    | Stand up the container for this spreadsheet                                     | `ModuleLoader`                                 |
+| `library()`                         | Lazily build or reuse the container                                             | `ModuleLoader`                                 |
+| `doGet(e)`                          | Web-app read endpoint — filters, sort, pagination, translation                  | `TextOutput` / `HtmlOutput`                    |
+| `doPost(e)`                         | Web-app write endpoint — create, update, delete                                 | `TextOutput` / `HtmlOutput`                    |
+| `onOpen(e)`                         | Build the spreadsheet menu                                                      | `void`                                         |
+| `updateProperty(key, value, inval)` | Persist a setting; the headers key also rewrites column notes                   | `boolean`                                      |
+| `getStoredProperties(key)`          | Read a stored setting                                                           | `object` (or empty)                            |
+| `submitFormRecord(sheet, formData)` | Insert or update one record; layout-aware (`table` or `kv`); files upload first | `boolean`                                      |
+| `createTable(schema)`               | Idempotently create a table from a schema and record it in `_schema`            | `{ created, sheetName, layout, tableName, … }` |
+| `seedSystemTables()`                | Ensure every table in `SYSTEM_SHEETS` exists (e.g. `vars`, `profile`)           | `Array<{ sheetName, created, rows }>`          |
+| `getRecord(sheetName)`              | Read one record, layout-aware (`table` → row 2, `kv` → label pairs)             | `Object`                                       |
 
 ### `createTable` schema
 

@@ -53,6 +53,11 @@ All responses use a unified JSON structure:
 | `message`    | string  | Human-readable description            |
 | `data`       | object  | Payload (present on success)          |
 
+> **Read the payload, not the HTTP status.** Apps Script's `ContentService` always answers
+> `200 OK` (after a `302` redirect), even for `400`, `401` or `404`. Always branch on
+> `response.success` (or `response.statusCode` inside the JSON) — `fetch()`'s `res.ok` will be
+> `true` for every one of them.
+
 ---
 
 ## GET — Read Data
@@ -87,17 +92,17 @@ curl "https://script.google.com/macros/s/ABC123/exec?sheet=Posts&page=1&limit=5&
 
 ```json
 {
-  "statusCode": 200,
   "success": true,
   "message": "Data retrieved successfully.",
   "data": [
     {
-      "UUID": "123e4567-e89b-12d3",
-      "Title": "Welcome to CMS",
-      "Category": "News",
-      "Timestamp": "01/06/2026 14:30:00"
+      "uuid": "123e4567-e89b-12d3",
+      "title": "Welcome to CMS",
+      "category": "News",
+      "timestamp": "01/06/2026 14:30:00"
     }
   ],
+  "fields": [{ "title": "UUID" }, { "title": "Title" }, { "title": "Category" }],
   "meta": {
     "totalItems": 42,
     "itemsPerPage": 10,
@@ -113,6 +118,12 @@ curl "https://script.google.com/macros/s/ABC123/exec?sheet=Posts&page=1&limit=5&
   }
 }
 ```
+
+> **Key naming.** Rows come back keyed by the **camelCase of the column title**
+> (`Title` → `title`, `Website Address` → `websiteAddress`), and `fields` carries the original
+> titles for rendering. On the way **in**, keys are matched case-insensitively and ignoring
+> spaces/underscores, so `Title`, `title` and `TITLE` all hit the same column. Always read
+> camelCase, write either.
 
 ---
 
@@ -137,6 +148,25 @@ Content-Type: application/json
 
 > The `apiKey` and `sheet` can be in the URL **or** the body. URL takes precedence.
 
+### Calling POST from a browser (`fetch` and CORS)
+
+Browsers refuse `Content-Type: application/json` on a cross-origin POST without a preflight
+`OPTIONS` request, and Apps Script web apps do not answer `OPTIONS`. Send the same JSON body as
+`text/plain` — it is a “simple request”, so no preflight happens, and the server still parses it:
+
+```javascript
+const res = await fetch(`${base}/exec?sheet=Posts&apiKey=${key}`, {
+  method: "POST",
+  headers: { "Content-Type": "text/plain;charset=utf-8" },
+  body: JSON.stringify({ action: "create", data: { title: "New Blog Post", category: "Updates" } }),
+});
+
+const result = await res.json();
+if (!result.success) console.error(result.statusCode, result.message);
+```
+
+> `curl` and server-side code do not preflight, so `application/json` is fine there.
+
 ---
 
 ### Create Record
@@ -147,25 +177,25 @@ curl -X POST "https://script.google.com/macros/s/ABC123/exec?sheet=Posts&apiKey=
   -d '{
     "action": "create",
     "data": {
-      "Title": "New Blog Post",
-      "Category": "Updates",
-      "Content": "Hello world!"
+      "title": "New Blog Post",
+      "category": "Updates",
+      "content": "Hello world!"
     }
   }'
 ```
 
-**Response (201):**
+**Response (200):**
 
 ```json
 {
-  "statusCode": 201,
+  "statusCode": 200,
   "success": true,
-  "message": "Record created successfully.",
-  "data": { "UUID": "generated-uuid-here" }
+  "message": "Data created and files submitted successfully."
 }
 ```
 
-> The system auto-generates `UUID`, `Timestamp`, and `Email Address` for every new record.
+> `data` and `formData` are accepted interchangeably on create; `data` and `updates` on update.
+> The system auto-generates `uuid`, `timestamp` and `emailAddress` for every new record.
 
 ---
 

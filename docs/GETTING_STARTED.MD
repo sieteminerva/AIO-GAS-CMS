@@ -20,13 +20,25 @@ This creates:
 - A bound Apps Script project (your server)
 - Automatic Google Drive folder (your file storage)
 
+> **Privacy & ownership.** Your copied spreadsheet, its bound script and the upload folder live
+> entirely inside your own Google Drive. The provider of the framework has no access to your
+> files, your rows or your API key. Full detail: [Privacy Policy](./PRIVACY.MD).
+
 ---
 
 ## Step 2: Run the Setup
 
+> **Wait a few seconds.** A fresh copy can take 5–10 seconds before the custom menu appears in
+> the toolbar. If it is still missing, refresh the tab.
+
 Once the spreadsheet loads, look for the custom menu in the toolbar:
 
 > **📂 Google Sheets CMS → ⚠️ SETUP REQUIRED → Click to Configure**
+
+> **Google will warn you the first time.** The script runs under your own account as an
+> unverified personal project, so Google shows a _“Google hasn't verified this app”_ screen.
+> That is expected: click **Advanced → Go to AIO-GAS-CMS (unsafe) → Allow** to let the script
+> manage the spreadsheet and its Drive folder.
 
 The setup wizard automatically:
 

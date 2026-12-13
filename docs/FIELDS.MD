@@ -23,14 +23,14 @@ on the next request.
 
 ### What you can change
 
-| Attribute | What it does |
-| --- | --- |
-| **type** | Which control is rendered (`text`, `number`, `select`, `checkbox`, `date`, `file`, …) |
-| **placeholder** | Grey hint inside an empty input |
-| **required** | Blocks submit until filled |
-| **options / range** | The list a `select`, `dropdown` or `radio` picks from |
-| **view** | Renders `radio`/`checkbox` as a switch (`toggle`) instead |
-| **skipped** | Keeps the column in the sheet but hides it from forms |
+| Attribute           | What it does                                                                          |
+| ------------------- | ------------------------------------------------------------------------------------- |
+| **type**            | Which control is rendered (`text`, `number`, `select`, `checkbox`, `date`, `file`, …) |
+| **placeholder**     | Grey hint inside an empty input                                                       |
+| **required**        | Blocks submit until filled                                                            |
+| **options / range** | The list a `select`, `dropdown` or `radio` picks from                                 |
+| **view**            | Renders `radio`/`checkbox` as a switch (`toggle`) instead                             |
+| **skipped**         | Keeps the column in the sheet but hides it from forms                                 |
 
 Changing the type rebuilds the entry in place, so the controls always match the type you are
 looking at.

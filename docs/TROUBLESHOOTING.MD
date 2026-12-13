@@ -29,17 +29,30 @@ Common issues and how to fix them.
 2. Accept the OAuth permissions dialog
 3. Re-run setup
 
+### Custom menu (`📂 Google Sheets CMS`) does not appear
+
+**Cause:** `onOpen()` needs a few seconds on a fresh copy, or several Google accounts are signed
+in to the same browser session.
+
+**Fix:**
+
+1. Wait 5–10 seconds and refresh the tab
+2. If multiple accounts are signed in, open the spreadsheet in an Incognito window or a
+   dedicated browser profile — Apps Script UIs often fail silently under multi-login sessions
+
 ---
 
 ## Forms & Sidebar
 
 ### Sidebar opens but shows a blank page
 
-**Cause:** Build artifacts may be stale or missing.
+**Cause:** The page bundle did not load, usually a stale deployment or a blocked CDN.
 
 **Fix:**
 
-2. If it still happens, ask your provider to redeploy the library
+1. Reload the spreadsheet tab, then reopen the sidebar
+2. Check the browser console (F12) — a blocked `@aio-ui` CDN request is the usual culprit
+3. If it still happens, ask your provider to redeploy the library
 
 ### Forms show "Loading..." forever
 
@@ -74,6 +87,16 @@ Common issues and how to fix them.
 1. Check your Settings sidebar for the `apiKey` value
 2. Ensure the request includes `?apiKey=...` (URL) or `"apiKey": "..."` (body)
 3. If no API key is set, remove the `apiKey` parameter from your requests
+
+### CORS error when calling POST from a frontend app
+
+**Cause:** `Content-Type: application/json` on a cross-origin request triggers a preflight
+`OPTIONS` request, which Apps Script web apps do not support.
+
+**Fix:**
+
+1. Send the body as `text/plain;charset=utf-8` instead
+2. Keep `body: JSON.stringify(...)` unchanged — the server still parses the JSON string
 
 ### API returns HTML instead of JSON
 
@@ -174,4 +197,4 @@ For server-side debugging:
 - Check the browser console (F12) for client-side telemetry logs
 
 For build issues, there is nothing to do in the consumer realm — the library is built and
-pushed by the provider.
+pushed by the provider. Still stuck? Use the [Support page](./SUPPORT.MD).

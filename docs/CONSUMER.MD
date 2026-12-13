@@ -1,7 +1,7 @@
 # Your Consumer App
 
 When you copy the template you get two things: a spreadsheet (the database) and a **bound
-Apps Script project**. That bound project is the *consumer* — the only code you own. The CMS
+Apps Script project**. That bound project is the _consumer_ — the only code you own. The CMS
 itself is a private library it depends on, so the consumer stays two files long and never
 contains domain logic.
 
@@ -14,16 +14,20 @@ your spreadsheet
 ```
 
 > **The library symbol matters.** The examples below call the library `CMS`. Whatever
-> identifier you registered in *Project Settings → Libraries* is the name you must use.
+> identifier you registered in _Project Settings → Libraries_ is the name you must use.
 
 ---
 
 ## 1. `appsscript.json`
 
 The manifest declares the scopes and the library dependency. Add the CMS under
-*Libraries* (Script ID from the provider) and give it a symbol; nothing else is required. The
+_Libraries_ (Script ID from the provider) and give it a symbol; nothing else is required. The
 library owns the module list, the access gate and the entitlement record, so the consumer
 declares no manifest of its own.
+
+> **Pin the library version.** In _Project Settings → Libraries_ the provider's Script ID needs
+> a version: choose the latest **stable version number**, not `HEAD` (Development mode). A
+> production spreadsheet should never follow a moving library.
 
 Scopes used by the app: `spreadsheets`, `script.container.ui`, `drive`,
 `script.external_request` (Gviz) and `userinfo.email`.
@@ -62,9 +66,15 @@ Two rules hide in that snippet:
 ### 2.2 Expose the HTTP surface
 
 ```javascript
-function doGet(e)  { return CMS.CORE.doGet(e); }
-function doPost(e) { return CMS.CORE.doPost(e); }
-function onOpen(e) { return CMS.CORE.onOpen(); }
+function doGet(e) {
+  return CMS.CORE.doGet(e);
+}
+function doPost(e) {
+  return CMS.CORE.doPost(e);
+}
+function onOpen(e) {
+  return CMS.CORE.onOpen();
+}
 ```
 
 That is the entire web app. Reads, writes, the menu and the whole API live in the library.
@@ -75,11 +85,21 @@ That is the entire web app. Reads, writes, the menu and the whole API live in th
 Every RPC the bundled pages use needs a one-line proxy:
 
 ```javascript
-function getStoredProperties(k)   { return CMS.CORE.getStoredProperties(k); }
-function updateProperty(k, v, i)  { return CMS.CORE.updateProperty(k, v, i); }
-function submitFormRecord(s, f, t){ return CMS.CORE.submitFormRecord(s, f, t); }
-function getRecord(sheetName)     { return CMS.CORE.getRecord(sheetName); }
-function getNamedRanges()         { return CMS.CORE.getNamedRanges(); }
+function getStoredProperties(k) {
+  return CMS.CORE.getStoredProperties(k);
+}
+function updateProperty(k, v, i) {
+  return CMS.CORE.updateProperty(k, v, i);
+}
+function submitFormRecord(s, f, t) {
+  return CMS.CORE.submitFormRecord(s, f, t);
+}
+function getRecord(sheetName) {
+  return CMS.CORE.getRecord(sheetName);
+}
+function getNamedRanges() {
+  return CMS.CORE.getNamedRanges();
+}
 function createNamedRange(name, sheetId, cell) {
   return CMS.CORE.createNamedRange(name, sheetId, cell);
 }
@@ -95,26 +115,39 @@ action gets a wrapper. Build the trigger **lazily** — `CMS.getMenuTrigger()` t
 spreadsheet UI, which is not available at file load in every trigger context.
 
 ```javascript
-function _trigger() { return CMS.getMenuTrigger(); }
+function _trigger() {
+  return CMS.getMenuTrigger();
+}
 
-function menuTriggerRunSetup()            { _trigger().RunSetup(); }
-function menuTriggerShowFormsSidebar()    { _trigger().ShowFormsSidebar(); }
-function menuTriggerShowEditorSidebar()   { _trigger().ShowEditorSidebar(); }
-function menuTriggerRefreshFormSidebar()  { _trigger().RefreshFormSidebar(); }
-function menuTriggerShowSettingsModal()   { _trigger().ShowSettingsModal(); }
+function menuTriggerRunSetup() {
+  _trigger().RunSetup();
+}
+function menuTriggerShowFormsSidebar() {
+  _trigger().ShowFormsSidebar();
+}
+function menuTriggerShowEditorSidebar() {
+  _trigger().ShowEditorSidebar();
+}
+function menuTriggerRefreshFormSidebar() {
+  _trigger().RefreshFormSidebar();
+}
+function menuTriggerShowSettingsModal() {
+  _trigger().ShowSettingsModal();
+}
 ```
 
 The full action list is in the [CORE API](./API.MD#3-menu-triggers).
 
 ## 3. Rules of the consumer realm
 
-| Rule | Why |
-| --- | --- |
-| Only the library symbol is named | Module loading, entitlement and switching live inside the library |
-| No manifest, no module list | `CMS_CONFIG_MANIFEST.MODULES` is declared by the core |
-| No OAuth at file load | `onOpen` would throw before the menu attaches |
-| No domain logic | Anything you add here cannot be reused by another spreadsheet |
-| Proxies stay one line | The consumer is a shell, not a second implementation |
+| Rule                                                       | Why                                                                       |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Only the library symbol is named                           | Module loading, entitlement and switching live inside the library         |
+| Never enable Development Mode on the library in production | `HEAD` bypasses version pinning and can ship a breaking change mid-flight |
+| No manifest, no module list                                | `CMS_CONFIG_MANIFEST.MODULES` is declared by the core                     |
+| No OAuth at file load                                      | `onOpen` would throw before the menu attaches                             |
+| No domain logic                                            | Anything you add here cannot be reused by another spreadsheet             |
+| Proxies stay one line                                      | The consumer is a shell, not a second implementation                      |
 
 ## 4. Next
 

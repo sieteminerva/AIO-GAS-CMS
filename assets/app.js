@@ -114,9 +114,17 @@
     if (!anchor) return;
     var target = document.getElementById(anchor);
     if (!target) {
-      var slug = String(anchor).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      var slug = String(anchor)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
       target = Array.prototype.find.call(mainEl.querySelectorAll("h1, h2, h3, h4"), function (heading) {
-        return String(heading.textContent).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") === slug;
+        return (
+          String(heading.textContent)
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "") === slug
+        );
       });
     }
     if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -130,6 +138,15 @@
       if (EXTERNAL.test(href)) {
         link.target = "_blank";
         link.rel = "noopener noreferrer";
+        return;
+      }
+
+      // Same-page anchors (`#client-wiring`) are not routes; scroll instead of navigating.
+      if (href.charAt(0) === "#" && !pages.has(href.slice(1).split("?")[0])) {
+        link.addEventListener("click", function (event) {
+          event.preventDefault();
+          scrollToAnchor(href.slice(1));
+        });
         return;
       }
 
